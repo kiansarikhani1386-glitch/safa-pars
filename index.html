@@ -105,6 +105,14 @@ html[dir=rtl] .rp-tag-r{right:auto;left:14px}
 
 /* cards */
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.sample-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.sample-card{margin:0;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.sample-media{aspect-ratio:4/3;overflow:hidden;background:#111}
+.sample-media img{display:block;width:100%;height:100%;object-fit:cover}
+.sample-caption{display:grid;gap:5px;padding:14px 16px}
+.sample-caption strong{font-size:1.1rem}
+.sample-credit{font-size:.78rem;color:var(--mut);line-height:1.55}
+.sample-credit a{color:inherit}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
 .scard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;padding:0;width:100%;text-align:start}
 .scard.reveal{transition:opacity 1s ease,transform .4s ease,box-shadow .4s ease}
@@ -255,6 +263,12 @@ html[dir=rtl] .rp-tag-r{right:auto;left:14px}
     </div>
   </section>
 
+  <section class="sec" id="samples">
+    <h2 class="sec-title reveal" data-i="samplesTitle"></h2>
+    <p class="sec-sub reveal" data-i="samplesNote"></p>
+    <div class="sample-grid" id="sampleGrid"></div>
+  </section>
+
   <section class="sec" id="library">
     <h2 class="sec-title reveal" data-i="libTitle"></h2>
     <p class="sec-sub reveal" data-i="libSub"></p>
@@ -312,7 +326,7 @@ html[dir=rtl] .rp-tag-r{right:auto;left:14px}
   <p class="links">
     <a href="https://wa.me/989172014135" target="_blank" rel="noopener">WhatsApp</a>
     <a href="https://t.me/+989172014135" target="_blank" rel="noopener">Telegram</a>
-    <a href="https://www.instagram.com/safapars.co/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://www.instagram.com/safapars.stone/" target="_blank" rel="noopener">Instagram · @safapars.stone</a>
   </p>
   <small>© <span id="year"></span> SAFA PARS · صفا پارس</small>
 </footer>
@@ -475,6 +489,27 @@ const PRODUCTS = [
    { id: 'dehbid', src: 'images/dehbid-1.jpg' }  or  { id: 'baluster', src: 'data:image/jpeg;base64,...' } */
 const PHOTOS = [];
 
+const SAMPLE_IMAGES = [
+  { src: 'images/sample-travertine.jpg',
+    title: { fa: 'نمونه تراورتن؛ مینه‌سوتا، آمریکا', en: 'Travertine sample · Minnesota, USA' },
+    work: 'Travertine (GeoDIL number 697)',
+    alt: { fa: 'نمونه‌ی تراورتن با لایه‌های کرم و قهوه‌ای روی زمینه‌ی تیره', en: 'Travertine sample with cream and brown bands on a dark background' },
+    author: 'Nessa Eull', source: 'https://commons.wikimedia.org/wiki/File:Travertine_(GeoDIL_number_-_697).jpg',
+    licenseName: 'CC0 1.0', license: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+  { src: 'images/sample-calcite.jpg',
+    title: { fa: 'کلسیت («اونیکس مکزیکی»)؛ نیومکزیکو، آمریکا', en: 'Calcite (“Mexican onyx”) · New Mexico, USA' },
+    work: 'Calcite (GeoDIL number 700)',
+    alt: { fa: 'نمونه‌ی صیقلی کلسیت روشن با لایه‌های موج‌دار روی زمینه‌ی تیره', en: 'Polished pale calcite sample with wavy bands on a dark background' },
+    author: 'Darla Sondrol', source: 'https://commons.wikimedia.org/wiki/File:Calcite_(GeoDIL_number_-_700).jpg',
+    licenseName: 'CC0 1.0', license: 'https://creativecommons.org/publicdomain/zero/1.0/' },
+  { src: 'images/sample-jura-limestone.jpg',
+    title: { fa: 'سنگ آهک ژورا؛ نمونه‌ی صیقلی، آلمان', en: 'Jura limestone · polished sample, Germany' },
+    work: 'Jura-Gelb',
+    alt: { fa: 'سطح صیقلی سنگ آهک ژورا با زمینه‌ی خاکستری کرم و فسیل‌های ریز', en: 'Polished Jura limestone surface in grey-cream tones with small fossils' },
+    author: 'Roll-Stone', source: 'https://commons.wikimedia.org/wiki/File:Jura-Gelb.jpg',
+    licenseName: 'CC BY-SA 3.0', license: 'https://creativecommons.org/licenses/by-sa/3.0/' }
+];
+
 const T = {
   fa: {
     title: 'صفا پارس | سنگ طبیعی',
@@ -492,6 +527,10 @@ const T = {
     rawRaw: 'خام',
     rawPol: 'صیقل‌شده',
     libTitle: 'کتابخانه‌ی سنگ',
+    samplesTitle: 'نمونه‌های تصویری سنگ',
+    samplesNote: 'این تصاویر مرجع با مجوز آزاد هستند؛ موجودی صفا پارس یا نماینده‌ی معادن ایران نیستند و رنگ یا پرداخت محصول را تضمین نمی‌کنند. نمایش تصاویر فقط با برش متناسب با قاب انجام می‌شود و هیچ تغییری در رنگ یا نور آن‌ها اعمال نشده است.',
+    sampleCredit: 'منبع تصویر:',
+    photoBy: 'عکاس:',
     libSub: 'مرمریت‌ها و تراورتن‌های منتخب ایران؛ از دهبید و لاشتر تا محلات، دهشیر و آذرشهر',
     searchPh: 'جستجوی نام یا منطقه…',
     noResult: 'موردی پیدا نشد.',
@@ -556,6 +595,10 @@ const T = {
     rawRaw: 'Raw',
     rawPol: 'Polished',
     libTitle: 'Stone library',
+    samplesTitle: 'Illustrative stone samples',
+    samplesNote: 'Openly licensed reference images only—not Safa Pars inventory or Iranian quarry varieties. They do not guarantee a product’s actual colour or finish. Images are displayed with layout cropping only; no colour or lighting adjustments have been made.',
+    sampleCredit: 'Image source:',
+    photoBy: 'Photographer:',
     libSub: 'Selected Iranian marmarites and travertines, from Dehbid and Lashtar to Mahallat, Dehshir and Azarshahr',
     searchPh: 'Search by name or region…',
     noResult: 'No matches found.',
@@ -689,6 +732,7 @@ function init() {
 
   renderLibrary();
   renderProducts();
+  renderSamples();
   observeReveal();
   rpSet();
   dust();
@@ -729,6 +773,16 @@ function renderProducts() {
     const ps = photosOf(p.id);
     return card('p', p.id, p.tone, L(p.name), t('machined'), L(p.desc), ps.length, ps[0], 'prod');
   }).join('');
+  observeReveal();
+}
+
+function renderSamples() {
+  $('sampleGrid').innerHTML = SAMPLE_IMAGES.map(sample => `<figure class="sample-card reveal">
+    <div class="sample-media"><img src="${sample.src}" alt="${L(sample.alt)}" loading="lazy"></div>
+    <figcaption class="sample-caption"><strong>${L(sample.title)}</strong>
+      <span class="sample-credit">${t('sampleCredit')} <a href="${sample.source}" target="_blank" rel="noopener">${sample.work}</a> · ${t('photoBy')} ${sample.author} · <a href="${sample.license}" target="_blank" rel="noopener">${sample.licenseName}</a></span>
+    </figcaption>
+  </figure>`).join('');
   observeReveal();
 }
 
