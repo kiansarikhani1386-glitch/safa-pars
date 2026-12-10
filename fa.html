@@ -1,28 +1,27 @@
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="صفا پارس: سنگ طبیعی ایرانی؛ مرمر، مرمریت، لایم‌استون، تراورتن و کریستال.">
+<meta name="description" content="SAFA PARS (صفا پارس): Iranian marmarite and travertine, plus turned balusters and tee connectors made on our new machine.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Vazirmatn:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f6f3ee;--fg:#1d1b18;--mut:#6f675d;--acc:#8b6f47;--card:rgba(255,255,255,.55);--line:#ddd5c9;--hdr:rgba(246,243,238,.78);--dir:1}
-@media (prefers-color-scheme:dark){:root{--bg:#121110;--fg:#ece7df;--mut:#a59d92;--acc:#c9a878;--card:rgba(30,28,25,.6);--line:#2f2b26;--hdr:rgba(18,17,16,.78)}}
-html[dir=rtl]{--dir:-1}
+:root{--bg:#f4efe7;--fg:#1c1a17;--mut:#6d655b;--acc:#8a6a3c;--card:rgba(255,255,255,.6);--line:#dcd3c4;--hdr:rgba(244,239,231,.82)}
+@media (prefers-color-scheme:dark){:root{--bg:#100e0c;--fg:#efe9df;--mut:#9d958a;--acc:#c9a66b;--card:rgba(255,255,255,.04);--line:#2a2622;--hdr:rgba(16,14,12,.82)}}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);line-height:1.8;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:110px}
+body{margin:0;background:var(--bg);color:var(--fg);overflow-x:hidden;-webkit-font-smoothing:antialiased;line-height:1.8}
 html[lang=fa] body{font-family:'Vazirmatn',Tahoma,sans-serif;font-size:16px}
 html[lang=en] body{font-family:'Cormorant Garamond',Georgia,serif;font-size:19px;line-height:1.6}
-h1,h2,h3,h4{font-family:inherit;line-height:1.3;margin:0 0 .5em;font-weight:600}
+h1,h2,h3,h4{margin:0 0 .5em;font-weight:600;line-height:1.3}
 p{margin:0 0 1em}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 #dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.6}
 main,footer{position:relative;z-index:1}
-#progress{position:fixed;top:0;left:0;height:3px;width:0;background:var(--acc);z-index:60}
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--acc);z-index:60}
 
 /* loader */
 .loader{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .9s ease,visibility .9s}
@@ -34,18 +33,18 @@ main,footer{position:relative;z-index:1}
 .loader-slogan{color:var(--mut);opacity:0;animation:fadeUp 1s .9s ease forwards;margin:0}
 @keyframes grow{to{width:160px}}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(var(--dir) * 5px))}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(calc(var(--dir,1) * -5px))}}
 
 /* header */
-.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:8px;gap:16px;padding:14px 5vw;background:var(--hdr);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 5vw;background:var(--hdr);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .brand{display:flex;flex-direction:column;text-decoration:none;line-height:1.1}
 .brand-en{font-family:'Cormorant Garamond',serif;font-size:1.35rem;letter-spacing:.28em;font-weight:600}
 .brand-fa{font-family:'Vazirmatn',sans-serif;font-size:.85rem;color:var(--mut);margin-top:4px}
-.menu{display:none;gap:22px}
-.menu a{text-decoration:none;font-size:.95rem;color:var(--mut)}
+.menu{display:flex;gap:22px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+.menu a{text-decoration:none;font-size:.92rem;color:var(--mut);white-space:nowrap}
 .menu a:hover{color:var(--fg)}
-@media(min-width:880px){.menu{display:flex}}
 .lang{border:1px solid var(--acc);text-decoration:none;padding:6px 16px;border-radius:999px;font-size:.9rem;white-space:nowrap}
+@media(max-width:760px){.top{padding:10px 4vw}.menu{order:3;width:100%;justify-content:center;gap:16px}}
 
 /* buttons */
 .btn{display:inline-block;margin:6px;padding:13px 28px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;transition:transform .3s,background .3s,color .3s;cursor:pointer;background:transparent}
@@ -55,8 +54,8 @@ main,footer{position:relative;z-index:1}
 .arr{display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 
 /* hero */
-.hero{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 6vw 60px;position:relative;overflow:hidden}
-.hero-glow{position:absolute;inset:-20%;z-index:-1;background:radial-gradient(closest-side at 30% 40%,rgba(139,111,71,.22),transparent),radial-gradient(closest-side at 75% 70%,rgba(139,111,71,.14),transparent);animation:drift 14s ease-in-out infinite alternate}
+.hero{min-height:92vh;display:grid;place-items:center;text-align:center;padding:150px 6vw 80px;position:relative;overflow:hidden}
+.hero-glow{position:absolute;inset:-20%;z-index:-1;background:radial-gradient(closest-side at 30% 40%,rgba(138,106,60,.24),transparent),radial-gradient(closest-side at 75% 70%,rgba(138,106,60,.14),transparent);animation:drift 14s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(4%,-3%) scale(1.05)}}
 .hero-title{font-size:clamp(2.2rem,6.5vw,5rem);line-height:1.25;max-width:14em;margin:0 auto .4em}
 .word{display:inline-block;margin:0 .08em;opacity:0;transform:translateY(.45em);filter:blur(4px);animation:wordIn .9s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.25s + var(--i) * .14s)}
@@ -64,16 +63,19 @@ main,footer{position:relative;z-index:1}
 .hero-sub{font-size:clamp(1rem,2.2vw,1.35rem);color:var(--mut);opacity:0;animation:fadeUp 1s 1.8s ease forwards}
 .hero-btns{margin-top:28px;opacity:0;animation:fadeUp 1s 2.1s ease forwards}
 
+/* marquee */
+.marquee{overflow:hidden;white-space:nowrap;padding:18px 0;border-block:1px solid var(--line);direction:ltr}
+.mq-track{display:inline-flex;animation:mq 70s linear infinite}
+.mq-track span{font-family:'Cormorant Garamond',serif;font-size:clamp(1.5rem,3.6vw,2.4rem);color:var(--mut);opacity:.7;margin-inline-end:44px}
+html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
+@keyframes mq{to{transform:translateX(-50%)}}
+
 /* sections */
-.sec{padding:110px 6vw;max-width:1200px;margin:0 auto}
-.sec-title{font-size:clamp(2rem,4.5vw,3.4rem);text-align:center;margin-bottom:.2em}
-.sec-sub{text-align:center;color:var(--mut);margin-bottom:40px}
+.sec{padding:90px 6vw;max-width:1200px;margin:0 auto}
+.sec-title{font-size:clamp(2rem,4.2vw,3.2rem);text-align:center;margin-bottom:.2em}
+.sec-sub{text-align:center;color:var(--mut);margin-bottom:36px}
 .reveal{opacity:0;transform:translateY(28px);transition:opacity 1s ease,transform 1s ease}
 .reveal.in{opacity:1;transform:none}
-
-/* scroll anchors: keep section tops below the fixed header */
-section[id]{scroll-margin-top:100px}
-#stones{scroll-margin-top:0}
 
 /* raw to polished slider */
 .rp{position:relative;max-width:980px;height:clamp(260px,44vw,440px);margin:0 auto;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.18);user-select:none}
@@ -85,65 +87,49 @@ section[id]{scroll-margin-top:100px}
 .rp-tag{position:absolute;bottom:14px;padding:4px 12px;border-radius:999px;background:rgba(0,0,0,.45);color:#fff;font-size:.85rem}
 .rp-tag-l{left:14px}
 .rp-tag-r{right:14px}
+html[dir=rtl] .rp-tag-l{left:auto;right:14px}
+html[dir=rtl] .rp-tag-r{right:auto;left:14px}
 .rp-handle{position:absolute;top:0;bottom:0;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.5);pointer-events:none}
 .rp-handle::after{content:'\21C6';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;background:#fff;color:#222;display:grid;place-items:center;font-size:20px;box-shadow:0 4px 14px rgba(0,0,0,.3)}
 .rp-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:ew-resize;z-index:3;direction:ltr}
 
-/* stones disc stage */
-.stones{position:relative}
-.stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(150px,1fr) minmax(240px,1.2fr) minmax(220px,1.1fr);align-items:center;gap:4vw;padding:70px 6vw 40px;overflow:hidden}
-.stage-head{position:absolute;top:84px;left:0;right:0;text-align:center;pointer-events:none}
-.stage-head h2{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:0}
-.stage-head p{color:var(--mut);margin:0}
-.list{max-height:70vh;overflow:auto;scroll-behavior:smooth;display:flex;flex-direction:column;gap:6px}
-.list button{background:none;border:0;padding:4px 0;text-align:start;color:var(--mut);font-size:1.02rem;cursor:pointer;transition:color .3s,transform .3s}
-.list button:hover{color:var(--fg)}
-.list button.on{color:var(--acc);transform:translateX(calc(var(--dir) * 10px))}
-.disk-wrap{display:grid;place-items:center;filter:drop-shadow(0 24px 30px rgba(0,0,0,.25))}
-.disk{width:min(100%,58vh);aspect-ratio:1;border-radius:50%;background-size:cover;background-position:center;position:relative;cursor:zoom-in;filter:saturate(.35) brightness(.82) contrast(1.25);transition:clip-path 1.3s cubic-bezier(.3,.7,.2,1),filter 1.3s ease}
-.disk.pol{filter:saturate(1.15) brightness(1.06) contrast(1.05)}
-.disk::before{content:'';position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 25% 30%,rgba(0,0,0,.25) 0 3px,transparent 4px) 0 0/18px 18px,radial-gradient(circle at 60% 70%,rgba(255,255,255,.18) 0 2px,transparent 3px) 0 0/13px 13px;transition:opacity 1.2s}
-.disk.pol::before{opacity:0}
-.disk::after{content:'';position:absolute;inset:0;border-radius:50%;background:linear-gradient(120deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);transform:translateX(-120%);transition:transform 1.6s ease .4s}
-.disk.pol::after{transform:translateX(120%)}
-.disk-name{position:absolute;inset:0;display:grid;place-items:center;padding:20%;text-align:center;font-size:clamp(1.4rem,3vw,2.4rem);color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.4)}
-.spec>*{animation:fadeUp .7s ease both}
-.spec-cat{font-size:.85rem;color:var(--acc);margin-bottom:0}
-.spec-name{font-size:clamp(2rem,3.6vw,3.2rem);margin:.1em 0 .3em}
-.spec-desc{color:var(--mut)}
-.spec-dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:18px 0}
-.spec-dl dt{color:var(--acc)}
-.spec-dl dd{margin:0}
-.spec h4{font-size:1rem;color:var(--acc);margin:0 0 6px}
-.spec-sorts{padding-inline-start:1.1em;margin:0 0 20px;color:var(--mut)}
+/* library toolbar */
+.toolbar{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:28px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:transparent;padding:9px 22px;border-radius:999px;cursor:pointer;color:var(--mut);transition:.3s}
+.tab:hover{border-color:var(--acc);color:var(--fg)}
+.tab small{opacity:.7;margin-inline-start:6px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.search{padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);min-width:240px;outline:none}
+.search:focus{border-color:var(--acc)}
 
-/* marquee */
-.marquee{overflow:hidden;white-space:nowrap;padding:20px 0;border-block:1px solid var(--line);direction:ltr}
-.mq-track{display:inline-flex;animation:mq 60s linear infinite}
-.mq-track.rev{animation-direction:reverse}
-.mq-track span{font-family:'Cormorant Garamond',serif;font-size:clamp(1.6rem,4vw,2.6rem);color:var(--mut);opacity:.7;margin-inline-end:48px}
-html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
-@keyframes mq{to{transform:translateX(-50%)}}
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px}
+.empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
+.scard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;padding:0;width:100%;text-align:start}
+.scard.reveal{transition:opacity 1s ease,transform .4s ease,box-shadow .4s ease}
+.scard.reveal.in:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.14)}
+.sw{position:relative;aspect-ratio:4/3;overflow:hidden}
+.sw::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px);pointer-events:none}
+.sw img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+.scard:hover .sw img{transform:scale(1.05)}
+.sw .ph{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-size:1.5rem;text-align:center;padding:12px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+.badge{position:absolute;top:10px;inset-inline-end:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:.78rem;padding:3px 10px;border-radius:999px}
+.sbody{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
+.org{font-size:.82rem;color:var(--acc)}
+.sbody h3{font-size:1.4rem;margin:4px 0}
+.sbody p{color:var(--mut);font-size:.92rem;margin:0 0 12px}
+.go{margin-top:auto;color:var(--acc);font-size:.92rem;font-weight:600}
 
-/* collection */
-.filters{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:34px}
-.chip{border:1px solid var(--line);background:transparent;padding:7px 18px;border-radius:999px;cursor:pointer;color:var(--mut);transition:.3s}
-.chip:hover{border-color:var(--acc);color:var(--fg)}
-.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .4s ease,box-shadow .4s ease}
-.card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
-.media{position:relative;aspect-ratio:4/3;cursor:zoom-in;overflow:hidden;display:grid;place-items:center;color:#fff}
-.media::after{content:'';position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 2px,transparent 2px 9px)}
-.media img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
-.card:hover .media img{transform:scale(1.05)}
-.ph-name{position:relative;z-index:1;font-size:1.6rem;text-align:center;padding:0 12px;text-shadow:0 2px 10px rgba(0,0,0,.35)}
-.badge{position:absolute;top:10px;inset-inline-end:10px;z-index:2;background:rgba(0,0,0,.55);color:#fff;font-size:.8rem;padding:3px 10px;border-radius:999px}
-.body{padding:16px 18px 18px;display:flex;flex-direction:column;flex:1}
-.cat{font-size:.8rem;color:var(--acc)}
-.card h3{font-size:1.45rem;margin:4px 0}
-.fin{color:var(--mut);font-size:.9rem;margin-bottom:14px}
-.more{margin-top:auto;align-self:flex-start;background:none;border:0;color:var(--acc);font-weight:600;cursor:pointer;padding:0;font-size:.95rem}
+/* machined products */
+.prods{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+@media(max-width:760px){.prods{grid-template-columns:1fr}}
+.prod .sw{aspect-ratio:16/10}
+.prod .sbody{padding:22px 24px 24px}
+.prod h3{font-size:1.9rem}
+.prod p{font-size:1rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:14px}
+.chip-s{border:1px solid var(--line);padding:6px 16px;border-radius:999px;font-size:.9rem;color:var(--mut)}
 
 /* process */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px}
@@ -151,7 +137,7 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
 .step-n{font-family:'Cormorant Garamond',serif;font-size:2.4rem;color:var(--acc);line-height:1}
 .step p{color:var(--mut);margin:0}
 
-/* pricing table */
+/* finish table */
 .ptab-wrap{overflow-x:auto}
 .ptab{width:100%;border-collapse:collapse;min-width:560px}
 .ptab th,.ptab td{padding:14px 12px;border-bottom:1px solid var(--line);text-align:center}
@@ -177,75 +163,39 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
 .foot a{color:var(--fg)}
 .foot .links{display:flex;justify-content:center;gap:16px;flex-wrap:wrap}
 
-/* lightbox */
-.lb{--fg:#ece7df;--mut:#b5ada2;--acc:#c9a878;position:fixed;inset:0;z-index:200;background:rgba(10,9,8,.97);display:none;flex-direction:column;color:var(--fg)}
-.lb.open{display:flex}
-.lb-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;gap:12px}
-.lb-top span{font-size:1.05rem}
-.lb-close{background:none;border:1px solid #555;color:#eee;border-radius:50%;width:40px;height:40px;cursor:pointer;font-size:16px}
-.lb-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:auto}
-.lb-stage{position:relative;flex:1;min-height:45vh;display:grid;place-items:center;overflow:hidden}
-.lb-view{width:100%;height:100%;display:grid;place-items:center;padding:10px}
-.lb-img{max-width:100%;max-height:100%;object-fit:contain;transition:transform .35s ease;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
-.lb-img.zoomed{transform:scale(2.2);cursor:zoom-out}
-.lb-ph{width:min(80vw,520px);aspect-ratio:4/3;border-radius:16px;display:grid;place-items:center;align-content:center;gap:8px;text-align:center;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.4)}
-.lb-ph span{font-size:clamp(1.6rem,4vw,2.6rem)}
-.lb-ph small{opacity:.8}
-.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.08);border:1px solid #444;color:#eee;width:44px;height:44px;border-radius:50%;font-size:26px;cursor:pointer;z-index:2}
-.lb-prev{inset-inline-start:10px}
-.lb-next{inset-inline-end:10px}
-.lb-info{padding:4px 22px 18px}
-.lb-info .btn{margin-top:10px}
-.lb-thumbs{display:none;gap:8px;padding:10px 14px;overflow-x:auto;justify-content:center}
-.lb-thumbs.show{display:flex}
-.lb-thumbs button{width:60px;height:46px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#222;cursor:pointer;flex:0 0 auto}
-.lb-thumbs button.on{border-color:var(--acc)}
-.lb-thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-@media(min-width:900px){
-  .lb-body{flex-direction:row}
-  .lb-stage{flex:1.4}
-  .lb-info{width:380px;flex:0 0 380px;overflow:auto;border-inline-start:1px solid #262422;padding:24px 26px}
-}
+/* detail dialog */
+.dlg{position:fixed;inset:0;z-index:200;background:rgba(8,7,6,.84);display:none;align-items:center;justify-content:center;padding:16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dlg.open{display:flex}
+.dbox{position:relative;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:22px;width:min(980px,100%);max-height:92vh;overflow:auto;display:grid;grid-template-columns:1.2fr 1fr}
+@media(max-width:800px){.dbox{grid-template-columns:1fr}}
+.dclose{position:absolute;top:12px;inset-inline-end:12px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
+.gal{background:#0b0a09;display:flex;flex-direction:column}
+.gstage{position:relative;flex:1;min-height:320px;display:grid;place-items:center;overflow:hidden}
+#gView{width:100%;height:100%;display:grid;place-items:center}
+.gimg{max-width:100%;max-height:62vh;object-fit:contain;transition:transform .35s ease;cursor:zoom-in;user-select:none;-webkit-user-drag:none}
+.gimg.zoomed{transform:scale(2);cursor:zoom-out}
+.gph{width:100%;height:100%;min-height:320px;display:grid;place-items:center;color:#fff;font-size:clamp(1.6rem,4vw,2.4rem);text-shadow:0 2px 12px rgba(0,0,0,.4);padding:20px;text-align:center}
+.gnav{position:absolute;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.35);color:#fff;font-size:24px;cursor:pointer;z-index:2}
+.gprev{inset-inline-start:10px}
+.gnext{inset-inline-end:10px}
+.gcount{position:absolute;bottom:10px;inset-inline-start:12px;color:#fff;font-size:.85rem;background:rgba(0,0,0,.45);padding:2px 10px;border-radius:999px}
+.gthumbs{display:flex;gap:8px;padding:10px;overflow-x:auto;background:#121010}
+.gthumbs button{flex:0 0 auto;width:58px;height:44px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#222}
+.gthumbs button.on{border-color:var(--acc)}
+.gthumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.dinfo{padding:30px 28px}
+.d-cat{font-size:.85rem;color:var(--acc)}
+.dinfo h3{font-size:clamp(1.8rem,3.5vw,2.6rem);margin:.1em 0 .3em}
+.d-desc{color:var(--mut)}
+.d-dl{display:grid;grid-template-columns:auto 1fr;gap:8px 16px;margin:18px 0}
+.d-dl dt{color:var(--acc)}
+.d-dl dd{margin:0}
+.dinfo h4{font-size:1rem;color:var(--acc);margin:14px 0 6px}
+.d-list{margin:0 0 18px;padding-inline-start:1.1em;color:var(--mut)}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);background:var(--fg);color:var(--bg);padding:12px 20px;border-radius:999px;opacity:0;transition:.4s;pointer-events:none;z-index:300;max-width:90vw;font-size:.95rem}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-
-/* machined products */
-.mintro{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-bottom:44px}
-.feat{border:1px solid var(--line);border-radius:18px;padding:22px 24px;background:var(--card)}
-.feat h3{font-size:1.25rem;color:var(--acc)}
-.feat p{color:var(--mut);margin:0}
-.mtabs{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin-bottom:30px}
-.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}
-.mcard{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;transition:transform .4s ease,box-shadow .4s ease}
-.mcard:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(0,0,0,.12)}
-.mcard .media{aspect-ratio:1/1;cursor:default}
-.mcard .body{padding:14px 16px 18px}
-.mcard h3{font-size:1.2rem;margin:2px 0 6px}
-.mcard p{color:var(--mut);font-size:.9rem;margin:0}
-.mcard .ph-name{font-size:1.3rem}
-.mat-tag{font-size:.8rem;color:var(--acc)}
-@media(max-width:800px){.mintro{grid-template-columns:1fr}}
-
-/* mobile */
-@media(max-width:880px){
-  .top{padding:10px 5vw}
-  .menu{display:flex;flex-basis:100%;gap:18px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;font-size:.93rem}
-  .brand-en{font-size:1.2rem}
-  .stage{grid-template-columns:1fr;align-content:center;justify-items:center;gap:14px;padding:96px 6vw 24px;text-align:center}
-  .stage-head{position:static}
-  .list{max-height:none;flex-direction:row;overflow-x:auto;max-width:100%;padding-bottom:4px;scrollbar-width:none}
-  .list button{white-space:nowrap}
-  .list button.on{transform:none}
-  .disk{width:min(50vw,27vh)}
-  .spec{min-height:0}
-  .spec-sorts,.spec h4{display:none}
-  .spec-dl{justify-content:center}
-}
-@media(max-width:880px) and (max-height:700px){
-  .spec-dl{display:none}
-}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -270,7 +220,7 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
 <header class="top">
   <a class="brand" href="#home"><span class="brand-en">SAFA PARS</span><span class="brand-fa">صفا پارس</span></a>
   <nav class="menu">
-    <a href="#stones" data-i="navStones"></a>
+    <a href="#library" data-i="navLibrary"></a>
     <a href="#machined" data-i="navMachined"></a>
     <a href="#process" data-i="navProcess"></a>
     <a href="#applications" data-i="navApplications"></a>
@@ -286,55 +236,41 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
       <h1 class="hero-title" id="heroTitle"></h1>
       <p class="hero-sub" data-i="subtitle"></p>
       <div class="hero-btns">
-        <a class="btn primary" href="#collection" data-i="btnView"></a>
+        <a class="btn primary" href="#library" data-i="btnView"></a>
         <a class="btn" href="#contact" data-i="btnSample"></a>
       </div>
     </div>
   </section>
 
+  <div class="marquee"><div class="mq-track" id="mq"></div></div>
+
   <section class="sec" id="raw">
     <h2 class="sec-title reveal" data-i="rawTitle"></h2>
     <p class="sec-sub reveal" data-i="rawHint"></p>
-    <div class="rp reveal" id="rp">
+    <div class="rp reveal">
       <div class="rp-layer rp-raw"><span class="rp-tag rp-tag-l" data-i="rawRaw"></span></div>
       <div class="rp-layer rp-pol" id="rpPol"><span class="rp-tag rp-tag-r" data-i="rawPol"></span></div>
       <div class="rp-handle" id="rpHandle"></div>
-      <input class="rp-range" type="range" id="rpRange" min="0" max="100" value="50" aria-label="">
+      <input class="rp-range" type="range" id="rpRange" min="0" max="100" value="50">
     </div>
   </section>
 
-  <section class="stones" id="stones">
-    <div class="stage">
-      <div class="stage-head">
-        <h2 data-i="stonesTitle"></h2>
-        <p data-i="stonesHint"></p>
-      </div>
-      <div class="list" id="list"></div>
-      <div class="disk-wrap"><div class="disk" id="disk"><span class="disk-name" id="diskName"></span></div></div>
-      <div class="spec" id="spec"></div>
+  <section class="sec" id="library">
+    <h2 class="sec-title reveal" data-i="libTitle"></h2>
+    <p class="sec-sub reveal" data-i="libSub"></p>
+    <div class="toolbar reveal">
+      <div class="tabs" id="tabs"></div>
+      <input class="search" id="search" type="search">
     </div>
-  </section>
-
-  <div class="marquee"><div class="mq-track" id="mq1"></div></div>
-  <div class="marquee"><div class="mq-track rev" id="mq2"></div></div>
-
-  <section class="sec" id="collection">
-    <h2 class="sec-title reveal" data-i="collectionTitle"></h2>
-    <div class="filters" id="filters"></div>
     <div class="grid" id="grid"></div>
   </section>
 
   <section class="sec" id="machined">
     <h2 class="sec-title reveal" data-i="mTitle"></h2>
     <p class="sec-sub reveal" data-i="mSub"></p>
-    <div class="mintro">
-      <div class="feat reveal"><h3 data-i="mA_t"></h3><p data-i="mA_d"></p></div>
-      <div class="feat reveal"><h3 data-i="mB_t"></h3><p data-i="mB_d"></p></div>
-      <div class="feat reveal"><h3 data-i="mC_t"></h3><p data-i="mC_d"></p></div>
-    </div>
-    <div class="mtabs" id="mTabs"></div>
-    <div class="mgrid" id="mGrid"></div>
-    <p class="note"><a class="btn primary" href="#contact" data-i="btnSample"></a></p>
+    <div class="prods" id="prodGrid"></div>
+    <p class="sec-sub reveal" style="margin:30px 0 0;margin-bottom:0" data-i="mMat"></p>
+    <div class="chips" id="matChips"></div>
   </section>
 
   <section class="sec" id="process">
@@ -379,81 +315,166 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
   <small>© <span id="year"></span> SAFA PARS · صفا پارس</small>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-hidden="true">
-  <div class="lb-top">
-    <span id="lbTitle"></span>
-    <span id="lbCount"></span>
-    <button class="lb-close" id="lbClose" aria-label="×">✕</button>
-  </div>
-  <div class="lb-body">
-    <div class="lb-stage" id="lbStage">
-      <button class="lb-nav lb-prev" id="lbPrev"></button>
-      <div class="lb-view" id="lbView"></div>
-      <button class="lb-nav lb-next" id="lbNext"></button>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-hidden="true">
+  <div class="dbox">
+    <button class="dclose" id="dClose" aria-label="close">✕</button>
+    <div class="gal">
+      <div class="gstage" id="gStage">
+        <div id="gView"></div>
+        <button class="gnav gprev" id="gPrev"></button>
+        <button class="gnav gnext" id="gNext"></button>
+        <span class="gcount" id="gCount"></span>
+      </div>
+      <div class="gthumbs" id="gThumbs"></div>
     </div>
-    <div class="lb-info" id="lbInfo"></div>
+    <div class="dinfo" id="dInfo"></div>
   </div>
-  <div class="lb-thumbs" id="lbThumbs"></div>
 </div>
 
 <div class="toast" id="toast"></div>
 
 <script>
-const LANG = 'fa';
+const LANG = /fa(\.html)?$/.test(location.pathname) ? 'fa' : 'en';
 const WA = '989172014135';
 const TG_URL = 'https://t.me/+989172014135';
 
-/* Stone categories */
+/* Categories: the catalogue holds marmarite and travertine only */
 const CATS = {
-  marble:     { fa: 'مرمر', en: 'Marble', c1: '#ece8e1', c2: '#9d958b' },
-  marmarite:  { fa: 'مرمریت', en: 'Marmarite', c1: '#cdd6c4', c2: '#6f7a66' },
-  lime:       { fa: 'لایم‌استون', en: 'Limestone', c1: '#e8e0cb', c2: '#9a8e74' },
-  travertine: { fa: 'تراورتن', en: 'Travertine', c1: '#e6cc9f', c2: '#8c6a45' },
-  crystal:    { fa: 'کریستال', en: 'Crystal', c1: '#f1dcae', c2: '#b8864a' }
+  marmarite: { fa: 'مرمریت', en: 'Marmarite' },
+  travertine: { fa: 'تراورتن', en: 'Travertine' }
 };
 
-/* Stones: all data lives here. Photos live in PHOTOS below. */
+/* Stones: all data lives here. tone = placeholder gradient until photos are added. */
 const STONES = [
-  { id: 'hassanabad', cat: 'marble', name: { fa: 'حسن‌آباد', en: 'Hassanabad' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار شاخص', en: 'Floor, feature wall' }, desc: { fa: 'مرمری با سطح یکدست و تُن روشن، مناسب فضاهای مدرن و کلاسیک.', en: 'Marble with an even surface and a light tone, suited to modern and classic spaces.' }, sorts: { fa: ['سفید یکدست', 'کرم روشن', 'خاکستری ابری'], en: ['Even white', 'Light cream', 'Cloudy grey'] } },
-  { id: 'chah-morghi', cat: 'marble', name: { fa: 'چاه مرغی', en: 'Chah Morghi' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'مرمری با رگه‌های ظریف و ترکیب رنگی گرم برای فضاهای داخلی.', en: 'Marble with fine veins and a warm colour blend for interiors.' }, sorts: { fa: ['سفید رگه‌دار', 'کرم گرم', 'خاکستری ملایم'], en: ['White veined', 'Warm cream', 'Soft grey'] } },
-  { id: 'safid-kooh', cat: 'marble', name: { fa: 'سفید کوه', en: 'Safid Kooh' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار، دیوار شاخص', en: 'Floor, wall, feature wall' }, desc: { fa: 'مرمر سفید پرنور با سطحی تمیز، انتخابی مناسب برای فضاهای روشن.', en: 'Bright white marble with a clean surface, a good choice for light spaces.' }, sorts: { fa: ['سفید براق', 'سفید ابری', 'سفید کرم'], en: ['Bright white', 'Cloudy white', 'Cream white'] } },
-  { id: 'angourak', cat: 'marble', name: { fa: 'انگورک', en: 'Angourak' }, finish: { fa: 'صیقلی، برس‌خورده', en: 'Polished, brushed' }, use: { fa: 'دیوار، دیوار شاخص', en: 'Wall, feature wall' }, desc: { fa: 'مرمری با رنگ‌های متنوع و طرح طبیعی، مناسب دیوار و نمای داخلی.', en: 'Marble with varied colours and a natural pattern, suited to interior walls.' }, sorts: { fa: ['کرم طلایی', 'خاکستری نقره‌ای', 'قهوه‌ای روشن'], en: ['Golden cream', 'Silver grey', 'Light brown'] } },
-  { id: 'meshki-zagh', cat: 'marble', name: { fa: 'مشکی زاغ', en: 'Meshki Zagh' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'دیوار شاخص، کف', en: 'Feature wall, floor' }, desc: { fa: 'مرمر مشکی با سطح براق که کنتراست قوی در طراحی ایجاد می‌کند.', en: 'Black marble with a glossy surface that creates strong contrast in design.' }, sorts: { fa: ['مشکی یکدست', 'مشکی رگه‌سفید', 'مشکی خاکستری'], en: ['Solid black', 'Black with white veins', 'Black grey'] } },
-  { id: 'persian-silk', cat: 'marble', name: { fa: 'پرشین سیلک', en: 'Persian Silk' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'مرمری با بافت نرم و درخشش ملایم، مناسب فضاهای لوکس داخلی.', en: 'Marble with a soft texture and gentle sheen, suited to luxury interiors.' }, sorts: { fa: ['بژ ابریشمی', 'کرم روشن', 'طوسی ملایم'], en: ['Silky beige', 'Light cream', 'Soft grey'] } },
-  { id: 'marfil', cat: 'marble', name: { fa: 'مارفیل', en: 'Marfil' }, finish: { fa: 'صیقلی، هون، برس‌خورده', en: 'Polished, honed, brushed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'مرمر کرم‌رنگ با ظاهری گرم و یکدست، برای کف و دیوار.', en: 'Cream-coloured marble with a warm, even look, for floors and walls.' }, sorts: { fa: ['کرم یکدست', 'عاج روشن', 'کرم ابری'], en: ['Solid cream', 'Light ivory', 'Cloudy cream'] } },
-  { id: 'ahrar', cat: 'marble', name: { fa: 'احرار', en: 'Ahrar' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار شاخص', en: 'Floor, feature wall' }, desc: { fa: 'مرمری با رگه‌های متوسط و ترکیب رنگی متعادل.', en: 'Marble with medium veining and a balanced colour blend.' }, sorts: { fa: ['سفید رگه‌دار', 'خاکستری رگه‌دار', 'کرم رگه‌دار'], en: ['White veined', 'Grey veined', 'Cream veined'] } },
-  { id: 'eqbali', cat: 'marble', name: { fa: 'اقبالی', en: 'Eqbali' }, finish: { fa: 'صیقلی، هون، برس‌خورده', en: 'Polished, honed, brushed' }, use: { fa: 'دیوار، نمای ساختمان', en: 'Wall, facade' }, desc: { fa: 'مرمر با طرحی مرتب و سطحی پرداخت‌شده برای کاربرد داخلی و نما.', en: 'Marble with a tidy pattern and a finished surface for interiors and facades.' }, sorts: { fa: ['سفید طوسی', 'کرم آفتابی', 'خاکستری نقره‌ای'], en: ['Grey white', 'Sunny cream', 'Silver grey'] } },
-  { id: 'arian', cat: 'marble', name: { fa: 'آرین', en: 'Arian' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'مرمری با رنگ روشن و طرح یکنواخت، مناسب پروژه‌های مسکونی و تجاری.', en: 'Marble with a light colour and uniform pattern, for residential and commercial projects.' }, sorts: { fa: ['سفید یکدست', 'کرم ملایم', 'خاکستری روشن'], en: ['Even white', 'Soft cream', 'Light grey'] } },
-  { id: 'javid', cat: 'marble', name: { fa: 'جاوید', en: 'Javid' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'مرمر با ترکیب رنگی متنوع و سطحی پرداخت‌شده برای کف و دیوار.', en: 'Marble with a varied colour blend and a finished surface for floors and walls.' }, sorts: { fa: ['کرم قهوه‌ای', 'خاکستری گرم', 'بژ روشن'], en: ['Brown cream', 'Warm grey', 'Light beige'] } },
-  { id: 'shayan', cat: 'marble', name: { fa: 'شایان', en: 'Shayan' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'دیوار شاخص، دیوار', en: 'Feature wall, wall' }, desc: { fa: 'مرمری با طرح نرم، مناسب دیوارهای شاخص و فضاهای پذیرش.', en: 'Marble with a soft pattern, suited to feature walls and reception areas.' }, sorts: { fa: ['کرم روشن', 'سفید رگه‌دار', 'طوسی ملایم'], en: ['Light cream', 'White veined', 'Soft grey'] } },
-  { id: 'ark-white', cat: 'marble', name: { fa: 'Ark White', en: 'Ark White' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'مرمر سفید با سطحی روشن و یکدست، انتخاب رایج برای کف و دیوار.', en: 'White marble with a bright, even surface, a common choice for floors and walls.' }, sorts: { fa: ['سفید یکدست', 'سفید ابری', 'سفید روشن'], en: ['Even white', 'Cloudy white', 'Light white'] } },
-  { id: 'pietra-grey', cat: 'marble', name: { fa: 'Pietra Grey', en: 'Pietra Grey' }, finish: { fa: 'صیقلی، هون، برس‌خورده', en: 'Polished, honed, brushed' }, use: { fa: 'کف، نمای ساختمان', en: 'Floor, facade' }, desc: { fa: 'مرمر خاکستری با تُن ملایم و ظاهری مدرن.', en: 'Grey marble with a soft tone and a modern look.' }, sorts: { fa: ['خاکستری روشن', 'خاکستری تیره', 'خاکستری ابری'], en: ['Light grey', 'Dark grey', 'Cloudy grey'] } },
+  { id: 'dehbid', cat: 'marmarite', tone: ['#f1ebdd', '#b4a587'],
+    name: { fa: 'دهبید', en: 'Dehbid (Cream Marfil)' },
+    origin: { fa: 'صفاشهر (دهبید)، استان فارس', en: 'Safashahr (Dehbid), Fars' },
+    colour: { fa: 'کرم، عاجی و بژ با رگه‌های ملایم', en: 'Cream, ivory and beige with soft veining' },
+    use: { fa: 'کف، دیوار، نمای ساختمان', en: 'Floor, wall, facade' },
+    desc: { fa: 'از شناخته‌شده‌ترین مرمریت‌های کرم ایران، با سابقه‌ی صادراتی و کاربرد گسترده در کف و نما.', en: 'One of Iran’s best-known cream marbles, with a long export record and wide use in floors and facades.' },
+    sorts: { fa: ['شایان', 'پارامونت', 'گلدار', 'چاه مرغی'], en: ['Shayan', 'Paramount', 'Goldar', 'Chah Morghi'] } },
+  { id: 'lashtar', cat: 'marmarite', tone: ['#8f8f8c', '#3e3e3c'],
+    name: { fa: 'لاشتر', en: 'Lashtar (Pietra Grey)' },
+    origin: { fa: 'استان اصفهان', en: 'Isfahan Province' },
+    colour: { fa: 'خاکستری تیره با رگه‌های سفید', en: 'Dark grey with white veins' },
+    use: { fa: 'کف، نمای ساختمان، دیوار', en: 'Floor, facade, wall' },
+    desc: { fa: 'با نام بازاری Pietra Grey شناخته می‌شود؛ زمینه‌ی خاکستری تیره با رگه‌های سفید ظریف، مناسب طراحی مدرن.', en: 'Traded as Pietra Grey: a deep grey ground with fine white veins, suited to contemporary design.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'sabz-anarak', cat: 'marmarite', tone: ['#b9c7a9', '#5f7455'],
+    name: { fa: 'سبز انارک', en: 'Sabz Anarak' },
+    origin: { fa: 'انارک، شرق استان اصفهان', en: 'Anarak, east of Isfahan Province' },
+    colour: { fa: 'سبز روشن با رگه‌های سفید کریستالی نامنظم', en: 'Light green with irregular white crystal veins' },
+    use: { fa: 'دیوار شاخص، کف', en: 'Feature wall, floor' },
+    desc: { fa: 'مرمریت سبز منحصربه‌فرد ایران که بیشتر به‌صورت اسلب و تایل صادر می‌شود.', en: 'Iran’s distinctive green marmarite, mainly exported as slab and tile.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'black-spider', cat: 'marmarite', tone: ['#2b2a28', '#0f0e0d'],
+    name: { fa: 'بلک اسپایدر', en: 'Black Spider' },
+    origin: { fa: 'دهبید (صفاشهر)، استان فارس', en: 'Dehbid (Safashahr), Fars' },
+    colour: { fa: 'مشکی با رگه‌های سفید عنکبوتی', en: 'Black with white spider-web veins' },
+    use: { fa: 'دیوار شاخص، کف', en: 'Feature wall, floor' },
+    desc: { fa: 'برای طراحی‌های پرکنتراست؛ معمولاً به‌صورت اسلب عرضه می‌شود و امکان بوک‌مچ دارد.', en: 'Made for high-contrast design; usually supplied as slab, with book-matching available.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'symphony', cat: 'marmarite', tone: ['#3a3836', '#121110'],
+    name: { fa: 'سمفونی', en: 'Symphony' },
+    origin: { fa: 'در حال تأیید', en: 'To be confirmed' },
+    colour: { fa: 'مشکی', en: 'Black' },
+    use: { fa: 'دیوار شاخص، کف', en: 'Feature wall, floor' },
+    desc: { fa: 'نام شناخته‌شده‌ای در بازار مرمریت مشکی؛ منشأ آن هنوز تأیید نشده است.', en: 'A known black marmarite in the trade; its quarry is still to be confirmed.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'harsin', cat: 'marmarite', tone: ['#e3dcca', '#9e9580'],
+    name: { fa: 'هرسین', en: 'Harsin' },
+    origin: { fa: 'هرسین، استان کرمانشاه', en: 'Harsin, Kermanshah' },
+    colour: { fa: 'کرم تا خاکستری روشن', en: 'Cream to light grey' },
+    use: { fa: 'کف، دیوار', en: 'Floor, wall' },
+    desc: { fa: 'از معادن شناخته‌شده‌ی مرمریت ایران، بیشتر در بازار داخلی عرضه می‌شود.', en: 'One of Iran’s known marble quarries, mostly sold on the domestic market.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'aligudarz', cat: 'marmarite', tone: ['#ece8df', '#a79f90'],
+    name: { fa: 'الیگودرز (سنسا)', en: 'Aligudarz (Sensa)' },
+    origin: { fa: 'الیگودرز، استان لرستان', en: 'Aligudarz, Lorestan' },
+    colour: { fa: 'روشن با بافت بلورین', en: 'Light, with a crystalline texture' },
+    use: { fa: 'کف، دیوار شاخص', en: 'Floor, feature wall' },
+    desc: { fa: 'مرمریت روشن لرستان با بافت بلورین، به‌صورت اسلب عرضه می‌شود.', en: 'A light Lorestan marmarite with a crystalline texture, supplied as slab.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'bolghari', cat: 'marmarite', tone: ['#5a5249', '#2c2823'],
+    name: { fa: 'بولگاری', en: 'Bolghari' },
+    origin: { fa: 'استان‌های مرکزی، لرستان و فارس', en: 'Central provinces, Lorestan and Fars' },
+    colour: { fa: 'زمینه‌ی تیره با دانه‌های روشن', en: 'Dark ground with light grains' },
+    use: { fa: 'دیوار شاخص، کف', en: 'Feature wall, floor' },
+    desc: { fa: 'مرمریت تیره با دانه‌های روشن که به‌صورت اسلب عرضه می‌شود.', en: 'Dark marmarite with light grains, supplied as slab.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'gohareh', cat: 'marmarite', tone: ['#eadcc0', '#b59b72'],
+    name: { fa: 'گوهره', en: 'Gohareh' },
+    origin: { fa: 'خرم‌آباد، استان لرستان', en: 'Khorramabad, Lorestan' },
+    colour: { fa: 'کرم تا بژ؛ در سورت‌های پایین‌تر لکه‌های خاکستری', en: 'Cream to beige; grey flecks in lower grades' },
+    use: { fa: 'نمای ساختمان، کف', en: 'Facade, floor' },
+    desc: { fa: 'سنگی پرمصرف و اقتصادی برای نما و کف، با سابقه‌ی صادرات.', en: 'A high-volume, economical stone for facades and floors, with an export record.' },
+    sorts: { fa: ['ممتاز', 'درجه یک', 'درجه دو'], en: ['Premium', 'Grade 1', 'Grade 2'] } },
+  { id: 'golden-black', cat: 'marmarite', tone: ['#3d3527', '#131109'],
+    name: { fa: 'گلدن بلک', en: 'Golden Black' },
+    origin: { fa: 'محلات، استان مرکزی', en: 'Mahallat, Markazi' },
+    colour: { fa: 'مشکی', en: 'Black' },
+    use: { fa: 'دیوار شاخص، کف', en: 'Feature wall, floor' },
+    desc: { fa: 'مرمریت مشکی از منطقه‌ی محلات، برای کنتراست قوی و دیوار شاخص.', en: 'Black marmarite from the Mahallat area, for strong contrast and feature walls.' },
+    sorts: { fa: [], en: [] } },
 
-  { id: 'lashtar', cat: 'marmarite', name: { fa: 'لاشتر', en: 'Lashtar' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'مرمریت با رنگ‌های گرم و طرح متنوع، مناسب کف و نمای داخلی.', en: 'Marmarite with warm colours and varied patterns, suited to floors and interior facades.' }, sorts: { fa: ['کرم گرم', 'قهوه‌ای روشن', 'بژ طلایی'], en: ['Warm cream', 'Light brown', 'Golden beige'] } },
-  { id: 'zarei', cat: 'marmarite', name: { fa: 'زارعی', en: 'Zarei' }, finish: { fa: 'صیقلی، هون، برس‌خورده', en: 'Polished, honed, brushed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'مرمریت با سطحی یکدست و رنگ‌های روشن برای فضاهای امروزی.', en: 'Marmarite with an even surface and light colours for contemporary spaces.' }, sorts: { fa: ['سفید کرم', 'خاکستری روشن', 'بژ ملایم'], en: ['Cream white', 'Light grey', 'Soft beige'] } },
-  { id: 'sabz-anarak', cat: 'marmarite', name: { fa: 'سبز انارک', en: 'Sabz Anarak' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'دیوار شاخص، دیوار', en: 'Feature wall, wall' }, desc: { fa: 'مرمریت سبزرنگ با طرح طبیعی، برای دیوار شاخص و نمای داخلی.', en: 'Green marmarite with a natural pattern, for feature walls and interiors.' }, sorts: { fa: ['سبز تیره', 'سبز روشن', 'سبز رگه‌دار'], en: ['Dark green', 'Light green', 'Green veined'] } },
-  { id: 'black-spider', cat: 'marmarite', name: { fa: 'بلک اسپایدر', en: 'Black Spider' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'دیوار شاخص، کف', en: 'Feature wall, floor' }, desc: { fa: 'مرمریت مشکی با رگه‌های روشن که ظاهری پرکنتراست دارد.', en: 'Black marmarite with light veins and a high-contrast look.' }, sorts: { fa: ['مشکی رگه‌سفید', 'مشکی یکدست', 'مشکی خاکستری'], en: ['Black with white veins', 'Solid black', 'Black grey'] } },
-  { id: 'symphony', cat: 'marmarite', name: { fa: 'سمفونی', en: 'Symphony' }, finish: { fa: 'صیقلی، هون', en: 'Polished, honed' }, use: { fa: 'دیوار شاخص، دیوار', en: 'Feature wall, wall' }, desc: { fa: 'مرمریت با رگه‌های متحرک و ترکیب رنگی هماهنگ، مناسب دیوار شاخص.', en: 'Marmarite with flowing veins and a harmonious colour blend, ideal for feature walls.' }, sorts: { fa: ['کرم رگه‌دار', 'قهوه‌ای رگه‌دار', 'خاکستری رگه‌دار'], en: ['Cream veined', 'Brown veined', 'Grey veined'] } },
-  { id: 'tera-marmar', cat: 'marmarite', name: { fa: 'ترا مرمر', en: 'Tera Marmar' }, finish: { fa: 'هون، برس‌خورده، سندبلاست', en: 'Honed, brushed, sandblasted' }, use: { fa: 'کف، تراس و استخر', en: 'Floor, terrace & pool' }, desc: { fa: 'مرمریت با ظاهری طبیعی و سطح مات، مناسب کف و تراس.', en: 'Marmarite with a natural look and matte surface, suited to floors and terraces.' }, sorts: { fa: ['بژ روشن', 'قهوه‌ای ملایم', 'کرم خاکی'], en: ['Light beige', 'Soft brown', 'Earthy cream'] } },
-
-  { id: 'limestone', cat: 'lime', name: { fa: 'لایم‌استون', en: 'Limestone' }, finish: { fa: 'هون، برس‌خورده، سندبلاست', en: 'Honed, brushed, sandblasted' }, use: { fa: 'نمای ساختمان، تراس', en: 'Facade, terrace' }, desc: { fa: 'سنگ آهکی با بافت طبیعی و ظاهر مات، مناسب نمای ساختمان و تراس.', en: 'Limestone with a natural texture and matte look, suited to facades and terraces.' }, sorts: { fa: ['بژ روشن', 'کرم خاکی', 'خاکستری آهکی'], en: ['Light beige', 'Earthy cream', 'Lime grey'] } },
-
-  { id: 'goohareh-classic', cat: 'travertine', name: { fa: 'گوهره کلاسیک', en: 'Goohareh Classic' }, finish: { fa: 'هون، برس‌خورده', en: 'Honed, brushed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'تراورتن با حفره‌های طبیعی و رنگ کرم‌طلایی کلاسیک، برای کف و نمای داخلی.', en: 'Travertine with natural voids and a classic golden cream colour, for floors and interiors.' }, sorts: { fa: ['کرم طلایی', 'بژ کلاسیک', 'قهوه‌ای روشن'], en: ['Golden cream', 'Classic beige', 'Light brown'] } },
-  { id: 'goohareh-silver', cat: 'travertine', name: { fa: 'گوهره سیلور', en: 'Goohareh Silver' }, finish: { fa: 'هون، برس‌خورده', en: 'Honed, brushed' }, use: { fa: 'کف، نمای ساختمان', en: 'Floor, facade' }, desc: { fa: 'تراورتن با رنگ خاکستری نقره‌ای و بافت متخلخل طبیعی.', en: 'Travertine with a silver grey colour and natural porous texture.' }, sorts: { fa: ['نقره‌ای روشن', 'خاکستری ملایم', 'طوسی ابری'], en: ['Light silver', 'Soft grey', 'Cloudy grey'] } },
-  { id: 'goohareh-walnut', cat: 'travertine', name: { fa: 'گوهره گردویی', en: 'Goohareh Walnut' }, finish: { fa: 'هون، برس‌خورده، سندبلاست', en: 'Honed, brushed, sandblasted' }, use: { fa: 'دیوار، دیوار شاخص', en: 'Wall, feature wall' }, desc: { fa: 'تراورتن با رنگ قهوه‌ای گردویی و طرح گرم برای فضاهای چوبی و کلاسیک.', en: 'Travertine in a walnut brown tone with a warm pattern for classic and wood-toned spaces.' }, sorts: { fa: ['گردویی روشن', 'قهوه‌ای عسلی', 'قهوه‌ای تیره'], en: ['Light walnut', 'Honey brown', 'Dark brown'] } },
-  { id: 'goohareh-cream', cat: 'travertine', name: { fa: 'گوهره کرم', en: 'Goohareh Cream' }, finish: { fa: 'هون، برس‌خورده، سندبلاست', en: 'Honed, brushed, sandblasted' }, use: { fa: 'تراس و استخر، نمای ساختمان', en: 'Terrace & pool, facade' }, desc: { fa: 'تراورتن کرم‌رنگ و یکدست، مناسب تراس و نمای ساختمان.', en: 'Even cream travertine, suited to terraces and building facades.' }, sorts: { fa: ['کرم روشن', 'کرم ملایم', 'بژ خاکی'], en: ['Light cream', 'Soft cream', 'Earthy beige'] } },
-  { id: 'mahallat', cat: 'travertine', name: { fa: 'محلات', en: 'Mahallat' }, finish: { fa: 'هون، برس‌خورده', en: 'Honed, brushed' }, use: { fa: 'کف، دیوار', en: 'Floor, wall' }, desc: { fa: 'تراورتن با بافت متخلخل و رنگ‌های متنوع، مناسب دیوار و کف.', en: 'Travertine with a porous texture and varied colours, for walls and floors.' }, sorts: { fa: ['کرم قهوه‌ای', 'بژ طلایی', 'قهوه‌ای روشن'], en: ['Brown cream', 'Golden beige', 'Light brown'] } },
-  { id: 'azarshahr', cat: 'travertine', name: { fa: 'آذرشهر', en: 'Azarshahr' }, finish: { fa: 'هون، برس‌خورده', en: 'Honed, brushed' }, use: { fa: 'دیوار شاخص، دیوار', en: 'Feature wall, wall' }, desc: { fa: 'تراورتن با رنگ‌های گرم و طرح طبیعی، برای نمای داخلی و دیوار شاخص.', en: 'Travertine with warm colours and a natural pattern, for interiors and feature walls.' }, sorts: { fa: ['کرم گرم', 'قهوه‌ای عسلی', 'بژ روشن'], en: ['Warm cream', 'Honey brown', 'Light beige'] } },
-
-  { id: 'chini-nayriz', cat: 'crystal', name: { fa: 'چینی نیریز', en: 'Chini Nayriz' }, finish: { fa: 'صیقلی', en: 'Polished' }, use: { fa: 'دیوار شاخص، دیوار', en: 'Feature wall, wall' }, desc: { fa: 'سنگ کریستالی نیمه‌شفاف با رگه‌های نرم، مناسب دیوار نورگیر و نورپردازی پشت سنگ.', en: 'Semi-translucent crystal stone with soft veins, suited to backlit walls.' }, sorts: { fa: ['کرم شفاف', 'عسلی روشن', 'سفید رگه‌دار'], en: ['Clear cream', 'Light honey', 'White veined'] } },
-  { id: 'chini-aligudarz', cat: 'crystal', name: { fa: 'چینی الیگودرز', en: 'Chini Aligudarz' }, finish: { fa: 'صیقلی', en: 'Polished' }, use: { fa: 'دیوار شاخص', en: 'Feature wall' }, desc: { fa: 'سنگ کریستالی با رنگ‌های گرم و طرح متنوع برای دیوار شاخص.', en: 'Crystal stone with warm colours and varied patterns for feature walls.' }, sorts: { fa: ['عسلی', 'کرم طلایی', 'نارنجی روشن'], en: ['Honey', 'Golden cream', 'Light orange'] } },
-  { id: 'chini-mashhad', cat: 'crystal', name: { fa: 'چینی مشهد', en: 'Chini Mashhad' }, finish: { fa: 'صیقلی', en: 'Polished' }, use: { fa: 'دیوار شاخص، دیوار', en: 'Feature wall, wall' }, desc: { fa: 'سنگ کریستالی با ظاهر درخشان و رنگ روشن، مناسب فضاهای لوکس.', en: 'Crystal stone with a bright look and light colour, suited to luxury spaces.' }, sorts: { fa: ['سفید شیری', 'کرم روشن', 'خاکستری شفاف'], en: ['Milky white', 'Light cream', 'Clear grey'] } },
-  { id: 'silver-stream', cat: 'crystal', name: { fa: 'سیلور استریم', en: 'Silver Stream' }, finish: { fa: 'صیقلی', en: 'Polished' }, use: { fa: 'دیوار شاخص', en: 'Feature wall' }, desc: { fa: 'سنگ کریستالی با رنگ نقره‌ای و جریان‌های ظریف، برای دیوار شاخص.', en: 'Crystal stone with a silver colour and fine flowing lines, for feature walls.' }, sorts: { fa: ['نقره‌ای روشن', 'خاکستری ابری', 'طوسی شفاف'], en: ['Light silver', 'Cloudy grey', 'Clear grey'] } },
-  { id: 'honey-onyx', cat: 'crystal', name: { fa: 'Honey Onyx', en: 'Honey Onyx' }, finish: { fa: 'صیقلی', en: 'Polished' }, use: { fa: 'دیوار شاخص', en: 'Feature wall' }, desc: { fa: 'سنگ اونیکس عسلی با رنگ گرم و شفافیت بالا، مناسب نورپردازی و دیوار شاخص.', en: 'Honey-toned onyx with a warm colour and high translucency, suited to lighting and feature walls.' }, sorts: { fa: ['عسلی روشن', 'کهربایی', 'طلایی'], en: ['Light honey', 'Amber', 'Golden'] } }
+  { id: 'abbasabad', cat: 'travertine', tone: ['#f3eee4', '#c9bfae'],
+    name: { fa: 'عباس‌آباد', en: 'Abbasabad' },
+    origin: { fa: 'محلات، استان مرکزی', en: 'Mahallat, Markazi' },
+    colour: { fa: 'سفید، عاجی و کرم روشن', en: 'White, ivory and light cream' },
+    use: { fa: 'نمای ساختمان، دیوار', en: 'Facade, wall' },
+    desc: { fa: 'تراورتن محلات با رنگ‌های روشن، مناسب نمای ساختمان‌های لوکس.', en: 'Mahallat travertine in light tones, suited to premium facades.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'atashkooh', cat: 'travertine', tone: ['#f0ece3', '#bcb3a1'],
+    name: { fa: 'آتشکوه', en: 'Atashkooh' },
+    origin: { fa: 'محلات، استان مرکزی', en: 'Mahallat, Markazi' },
+    colour: { fa: 'سفید و روشن، با الگوی آرام', en: 'White and light, with a restrained pattern' },
+    use: { fa: 'دیوار، کف', en: 'Wall, floor' },
+    desc: { fa: 'تراورتن سفید و روشن با الگوی آرام، مناسب فضاهای مینیمال.', en: 'White and light travertine with a calm pattern, suited to minimal spaces.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'hajiabad', cat: 'travertine', tone: ['#dcc9a6', '#9a7a52'],
+    name: { fa: 'حاجی‌آباد', en: 'Hajiabad' },
+    origin: { fa: 'محلات، استان مرکزی', en: 'Mahallat, Markazi' },
+    colour: { fa: 'کرم، بژ و تُن‌های خاکی گرم با بافت طبیعی', en: 'Cream, beige and warm earthy tones with natural banding' },
+    use: { fa: 'دیوار، فضای داخلی', en: 'Wall, interiors' },
+    desc: { fa: 'تراورتن گرم با رگه‌های طبیعی، برای دیوار و فضای داخلی.', en: 'Warm travertine with natural banding, for walls and interiors.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'nimvar', cat: 'travertine', tone: ['#d9c4a0', '#8e6e47'],
+    name: { fa: 'نیمور', en: 'Nimvar' },
+    origin: { fa: 'منطقه‌ی محلات، استان مرکزی', en: 'Mahallat district, Markazi' },
+    colour: { fa: 'تراورتن محلات؛ رنگ در حال تأیید', en: 'Mahallat travertine; colour to be confirmed' },
+    use: { fa: 'نما، دیوار', en: 'Facade, wall' },
+    desc: { fa: 'از معادن منطقه‌ی محلات.', en: 'A quarry in the Mahallat district.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'dareh-bokhari', cat: 'travertine', tone: ['#e0cba4', '#a0804f'],
+    name: { fa: 'دره‌بخاری', en: 'Dareh Bokhari' },
+    origin: { fa: 'محلات، استان مرکزی', en: 'Mahallat, Markazi' },
+    colour: { fa: 'تراورتن محلات؛ رنگ در حال تأیید', en: 'Mahallat travertine; colour to be confirmed' },
+    use: { fa: 'نما، کف', en: 'Facade, floor' },
+    desc: { fa: 'تراورتن موجود در بازار از معادن منطقه‌ی محلات.', en: 'Travertine available in the market, from the Mahallat district quarries.' },
+    sorts: { fa: [], en: [] } },
+  { id: 'azarshahr', cat: 'travertine', tone: ['#c9703f', '#7d3a1e'],
+    name: { fa: 'آذرشهر', en: 'Azarshahr' },
+    origin: { fa: 'آذرشهر، استان آذربایجان شرقی', en: 'Azarshahr, East Azerbaijan' },
+    colour: { fa: 'قرمز، زرد و طلایی؛ رنگ‌های گرم و پرکنتراست', en: 'Red, yellow and golden; warm, high-contrast tones' },
+    use: { fa: 'دیوار شاخص، تزئینات', en: 'Feature wall, decor' },
+    desc: { fa: 'تراورتن با رنگ‌های قوی و گرم، برای دیوارهای شاخص و طراحی‌های جسورانه.', en: 'Travertine with strong warm colours, for feature walls and bold designs.' },
+    sorts: { fa: [], en: [] } }
 ];
 
-/* Photos: a separate list. Add one entry per photo:
-   { stone: 'hassanabad', src: 'data:image/jpeg;base64,...' }  */
+/* Machined products: turned balusters and tee connectors */
+const PRODUCTS = [
+  { id: 'baluster', tone: ['#efe9df', '#7f7463'],
+    name: { fa: 'ستون (بالاستر)', en: 'Baluster' },
+    desc: { fa: 'ستون‌های تراشیده‌شده با پروفیل یکدست برای نرده‌ی پله، بالکن و تراس. هر قطعه با بقیه‌ی ردیف هم‌خوان ساخته می‌شود.', en: 'Turned balusters with a uniform profile for stair railings, balconies and terraces. Each piece matches the rest of the run.' },
+    features: { fa: ['ساخته‌شده با دستگاه ابزارزنی جدید صفا پارس', 'پروفیل یکدست در کل ردیف', 'نصب سریع و نمای منسجم نرده', 'قابل ساخت روی سنگ‌های مختلف صفا پارس'], en: ['Made on Safa Pars’ new turning machine', 'Uniform profile across the whole run', 'Quick installation and a tidy railing look', 'Can be made from the different stones we supply'] } },
+  { id: 'tee', tone: ['#e7e1d6', '#5d5548'],
+    name: { fa: 'سه‌راهی', en: 'Tee connector' },
+    desc: { fa: 'سه‌راهی دقیق برای اتصال نرده در گوشه‌ها و تقاطع‌ها، با ابعاد یکنواخت و نصب سریع.', en: 'A precise tee connector for railing corners and junctions, with uniform dimensions for quick installation.' },
+    features: { fa: ['اتصال دقیق در گوشه و تقاطع نرده', 'ابعاد یکنواخت برای نصب سریع', 'هم‌جنس با ستون‌ها برای ظاهر منسجم', 'ساخته‌شده با دستگاه ابزارزنی جدید'], en: ['Precise connection at corners and junctions', 'Uniform dimensions for quick installation', 'Same material as the balusters for a unified look', 'Made on the new turning machine'] } }
+];
+
+/* Photos: one entry per photo, id = stone id or product id.
+   { id: 'dehbid', src: 'images/dehbid-1.jpg' }  or  { id: 'baluster', src: 'data:image/jpeg;base64,...' } */
 const PHOTOS = [];
 
 const T = {
@@ -461,44 +482,37 @@ const T = {
     title: 'صفا پارس | سنگ طبیعی',
     slogan: 'از دل کوه تا قلب معماری',
     subtitle: 'کتابخانه‌ی سنگ‌های طبیعی صفا پارس',
-    btnView: 'مشاهده مجموعه',
+    btnView: 'مشاهده سنگ‌ها',
     btnSample: 'درخواست نمونه',
-    navStones: 'سنگ‌ها',
+    navLibrary: 'کتابخانه‌ی سنگ',
+    navMachined: 'ستون و سه‌راهی',
     navProcess: 'فرآیند',
     navApplications: 'کاربرد',
     navContact: 'تماس',
-    navMachined: 'ماشین‌کاری',
-    mTitle: 'ستون و سه‌راهی ماشین‌کاری',
-    mSub: 'ساخته‌شده با دستگاه ابزارزنی جدید، روی همه‌ی انواع سنگ‌های صفا پارس',
-    mA_t: 'دستگاه ابزارزنی جدید',
-    mA_d: 'با دستگاه تازه‌ی ابزارزنی، ستون و سه‌راهی را روی همه‌ی سنگ‌های ما می‌سازیم: مرمر، مرمریت، تراورتن، کریستال و لایم‌استون، با پروفیلی یکدست در هر قطعه.',
-    mB_t: 'ستون (بالاستر)',
-    mB_d: 'ستون‌های تراشیده‌شده با طرح‌های کلاسیک و مدرن برای نرده‌ی پله، بالکن و تراس. هر قطعه با همسایه‌هایش هم‌خوان ساخته می‌شود تا ردیف نرده یکدست دیده شود.',
-    mC_t: 'سه‌راهی',
-    mC_d: 'اتصال‌دهنده‌ی سه‌طرفه برای گوشه‌ها و تقاطع‌های نرده. با قطعات دقیق و یکنواخت، نصب سریع‌تر می‌شود و ظاهر نرده منسجم‌تر.',
-    kColumn: 'ستون',
-    kTee: 'سه‌راهی',
-    mDescColumn: 'ستونی تراشیده‌شده با پروفیل یکدست، آماده‌ی نصب در نرده‌ی پله، بالکن و تراس.',
-    mDescTee: 'سه‌راهی دقیق برای اتصال نرده در گوشه‌ها و تقاطع‌ها، با ابعاد یکنواخت و نصب سریع.',
     rawTitle: 'از سنگ خام تا سنگ صیقل‌شده',
     rawHint: 'روی تصویر بکشید تا تفاوت را ببینید',
     rawRaw: 'خام',
     rawPol: 'صیقل‌شده',
-    stonesTitle: 'معرفی سنگ‌ها',
-    stonesHint: 'با اسکرول، سنگ بعدی را ببینید',
-    collectionTitle: 'مجموعه‌ی سنگ‌ها',
-    all: 'همه',
-    viewDetails: 'مشاهده سورت‌ها و جزئیات',
-    photos: 'تصویر',
-    comingSoon: 'به‌زودی',
-    finish: 'پرداخت',
-    use: 'کاربرد',
-    sorts: 'سورت‌های رایج',
-    requestThis: 'درخواست نمونه‌ی این سنگ',
+    libTitle: 'کتابخانه‌ی سنگ',
+    libSub: 'مرمریت‌ها و تراورتن‌های منتخب ایران؛ از دهبید و لاشتر تا انارک، محلات و آذرشهر',
+    searchPh: 'جستجوی نام یا منطقه…',
+    noResult: 'موردی پیدا نشد.',
+    viewDetails: 'مشاهده جزئیات',
     arrow: '←',
-    prev: '›',
-    next: '‹',
-    close: 'بستن',
+    photos: 'عکس',
+    comingSoon: 'به‌زودی عکس',
+    fOrigin: 'منشأ',
+    fColour: 'رنگ و طرح',
+    fUse: 'کاربرد',
+    sorts: 'سورت‌های رایج',
+    features: 'ویژگی‌ها',
+    machined: 'ستون و سه‌راهی',
+    mTitle: 'ستون و سه‌راهی ماشین‌کاری',
+    mSub: 'تولید با دستگاه ابزارزنی جدید صفا پارس',
+    mMat: 'قابل ساخت روی',
+    mats: ['مرمریت', 'تراورتن', 'مرمر', 'کریستال', 'لایم‌استون', 'مشکی و سفید'],
+    askProduct: 'درباره‌ی این محصول بپرسید',
+    requestThis: 'درخواست نمونه‌ی این سنگ',
     processTitle: 'فرآیند',
     steps: [
       { t: 'انتخاب از معدن', d: 'بلوک‌ها را با دقت از معادن انتخاب می‌کنیم.' },
@@ -523,50 +537,46 @@ const T = {
     copyFail: 'کپی انجام نشد؛ متن را دستی کپی کنید.',
     mLead: 'درخواست نمونه از صفا پارس',
     contactPerson: 'فرد تماس: سریخانی',
-    footerTag: 'از دل کوه تا قلب معماری'
+    footerTag: 'از دل کوه تا قلب معماری',
+    prev: '›',
+    next: '‹',
+    close: 'بستن'
   },
   en: {
     title: 'SAFA PARS | Natural Stone',
     slogan: 'From the mountain to the masterpiece',
     subtitle: 'Discover the Safa Pars library of natural stone',
-    btnView: 'View collection',
+    btnView: 'View the stones',
     btnSample: 'Request a sample',
-    navStones: 'Stones',
+    navLibrary: 'Stone library',
+    navMachined: 'Balusters & tees',
     navProcess: 'Process',
     navApplications: 'Applications',
     navContact: 'Contact',
-    navMachined: 'Machined',
-    mTitle: 'Turned balusters & tee connectors',
-    mSub: 'Made on our new turning machine, in every stone we supply',
-    mA_t: 'New turning machine',
-    mA_d: 'Our new turning line shapes balusters and tee connectors from every stone we work with: marble, marmarite, travertine, crystal and limestone, with a consistent profile in every piece.',
-    mB_t: 'Balusters',
-    mB_d: 'Turned columns in classic and modern profiles for stair railings, balconies and terraces. Each piece is made to match its neighbours, so the whole run looks uniform.',
-    mC_t: 'Tee connectors',
-    mC_d: 'Three-way connectors for railing corners and junctions. Precise, uniform pieces make installation faster and the finished railing look cleaner.',
-    kColumn: 'Balusters',
-    kTee: 'Tee connectors',
-    mDescColumn: 'A turned baluster with an even profile, ready to fit into stair railings, balconies and terraces.',
-    mDescTee: 'A precise tee connector for railing corners and junctions, with uniform dimensions for quick installation.',
     rawTitle: 'From raw stone to polished',
     rawHint: 'Drag across the stone to see the transformation',
     rawRaw: 'Raw',
     rawPol: 'Polished',
-    stonesTitle: 'The stones',
-    stonesHint: 'Scroll to browse the stones',
-    collectionTitle: 'Stone collection',
-    all: 'All',
-    viewDetails: 'View sorts & details',
-    photos: 'photos',
-    comingSoon: 'Coming soon',
-    finish: 'Finish',
-    use: 'Application',
-    sorts: 'Common sorts',
-    requestThis: 'Request a sample of this stone',
+    libTitle: 'Stone library',
+    libSub: 'Selected Iranian marmarites and travertines, from Dehbid and Lashtar to Anarak, Mahallat and Azarshahr',
+    searchPh: 'Search by name or region…',
+    noResult: 'No matches found.',
+    viewDetails: 'View details',
     arrow: '→',
-    prev: '‹',
-    next: '›',
-    close: 'Close',
+    photos: 'photos',
+    comingSoon: 'Photos coming soon',
+    fOrigin: 'Origin',
+    fColour: 'Colour & pattern',
+    fUse: 'Application',
+    sorts: 'Common sorts',
+    features: 'Features',
+    machined: 'Balusters & tees',
+    mTitle: 'Machined balusters & tee connectors',
+    mSub: 'Made on Safa Pars’ new turning machine',
+    mMat: 'Can be made from',
+    mats: ['Marmarite', 'Travertine', 'Marble', 'Crystal', 'Limestone', 'Black & white'],
+    askProduct: 'Ask about this product',
+    requestThis: 'Request a sample of this stone',
     processTitle: 'Process',
     steps: [
       { t: 'Quarry selection', d: 'Blocks are carefully selected at the quarry.' },
@@ -591,19 +601,23 @@ const T = {
     copyFail: 'Could not copy; please copy the text manually.',
     mLead: 'Sample request from SAFA PARS',
     contactPerson: 'Contact: Sarikhani',
-    footerTag: 'From the mountain to the masterpiece'
+    footerTag: 'From the mountain to the masterpiece',
+    prev: '‹',
+    next: '›',
+    close: 'Close'
   }
 };
 
 /* helpers */
 const $ = id => document.getElementById(id);
 const t = k => T[LANG][k];
-const num = v => LANG === 'fa' ? String(v).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]) : String(v);
-const photosOf = id => PHOTOS.filter(p => p.stone === id).map(p => p.src);
+const L = o => o[LANG];
+const photosOf = id => PHOTOS.filter(p => p.id === id).map(p => p.src);
+const num = n => n.toLocaleString(LANG === 'fa' ? 'fa-IR' : 'en-US');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const io = new IntersectionObserver(es => es.forEach(e => {
   if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-}), { threshold: 0.12 });
+}), { threshold: 0.1 });
 
 function observeReveal() {
   document.querySelectorAll('.reveal:not(.in)').forEach(el => io.observe(el));
@@ -633,73 +647,152 @@ function copyText(text) {
 }
 
 /* page setup */
+let curCat = 'marmarite';
+let query = '';
+
 function init() {
   document.documentElement.lang = LANG;
   document.documentElement.dir = LANG === 'fa' ? 'rtl' : 'ltr';
   document.title = t('title');
 
-  const other = LANG === 'fa' ? ['index.html', 'EN'] : ['fa.html', 'فارسی'];
-  $('langBtn').href = other[0];
-  $('langBtn').textContent = other[1];
-
+  $('langBtn').href = LANG === 'fa' ? 'index.html' : 'fa.html';
+  $('langBtn').textContent = LANG === 'fa' ? 'EN' : 'فارسی';
   document.querySelectorAll('[data-i]').forEach(el => { el.textContent = t(el.dataset.i); });
   $('loaderSlogan').textContent = t('slogan');
   $('heroTitle').innerHTML = t('slogan').split(' ').map((w, i) => `<span class="word" style="--i:${i}">${w}</span>`).join(' ');
-  $('year').textContent = num(new Date().getFullYear());
+  $('search').placeholder = t('searchPh');
   $('rpRange').setAttribute('aria-label', t('rawTitle'));
+  $('gPrev').textContent = t('prev');
+  $('gNext').textContent = t('next');
+  $('dClose').setAttribute('aria-label', t('close'));
+  $('year').textContent = new Date().getFullYear();
 
-  const names = STONES.map(s => s.name[LANG]);
-  const row = names.map(n => `<span>${n}</span>`).join('');
-  $('mq1').innerHTML = row + row;
-  $('mq2').innerHTML = names.slice().reverse().map(n => `<span>${n}</span>`).join('') + names.slice().reverse().map(n => `<span>${n}</span>`).join('');
+  const row = STONES.map(s => `<span>${L(s.name)}</span>`).join('');
+  $('mq').innerHTML = row + row;
 
-  $('steps').innerHTML = T[LANG].steps.map((s, i) =>
-    `<div class="step reveal"><span class="step-n">${num('0' + (i + 1))}</span><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
+  $('steps').innerHTML = t('steps').map((s, i) =>
+    `<div class="step reveal"><span class="step-n">0${i + 1}</span><h3>${s.t}</h3><p>${s.d}</p></div>`).join('');
 
   const fins = ['polished', 'honed', 'brushed', 'sand'];
   const uses = ['floor', 'wall', 'facade', 'terrace', 'feature'];
   const matrix = {
     polished: ['lim', 'ok', 'con', 'lim', 'ok'],
-    honed:    ['ok', 'ok', 'ok', 'ok', 'ok'],
-    brushed:  ['ok', 'ok', 'ok', 'ok', 'ok'],
-    sand:     ['con', 'ok', 'ok', 'ok', 'ok']
+    honed: ['ok', 'ok', 'ok', 'ok', 'ok'],
+    brushed: ['ok', 'ok', 'ok', 'ok', 'ok'],
+    sand: ['con', 'ok', 'ok', 'ok', 'ok']
   };
   $('applyTable').innerHTML = `<table class="ptab"><thead><tr><th>${t('finishCol')}</th>${uses.map(u => `<th>${t('u_' + u)}</th>`).join('')}</tr></thead><tbody>${fins.map(f => `<tr><th>${t('f_' + f)}</th>${matrix[f].map(v => `<td class="${v}">${t(v)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
 
-  const cats = ['all', ...Object.keys(CATS)];
-  $('filters').innerHTML = cats.map(c => `<button class="chip${c === 'all' ? ' on' : ''}" data-cat="${c}">${c === 'all' ? t('all') : CATS[c][LANG]}</button>`).join('');
+  $('matChips').innerHTML = t('mats').map(m => `<span class="chip-s">${m}</span>`).join('');
 
   $('fStone').innerHTML = `<option value="">${t('chooseStone')}</option>` + Object.keys(CATS).map(c =>
-    `<optgroup label="${CATS[c][LANG]}">${STONES.filter(s => s.cat === c).map(s => `<option value="${s.id}">${s.name[LANG]}</option>`).join('')}</optgroup>`).join('');
+    `<optgroup label="${CATS[c][LANG]}">${STONES.filter(s => s.cat === c).map(s => `<option value="${s.id}">${L(s.name)}</option>`).join('')}</optgroup>`).join('');
   $('fUse').innerHTML = `<option value="">${t('chooseUse')}</option>` + uses.map(u => `<option value="${u}">${t('u_' + u)}</option>`).join('');
 
-  $('list').innerHTML = STONES.map((s, i) => `<button data-idx="${i}">${s.name[LANG]}</button>`).join('');
-  $('stones').style.height = (STONES.length * 30) + 'vh';
-
-  renderGrid();
-  renderMachined();
+  renderLibrary();
+  renderProducts();
   observeReveal();
   rpSet();
-  setStone(0);
   dust();
 }
 
-/* catalogue */
-let curCat = 'all';
+/* library: category tabs and search, no long scroll */
+function card(type, id, tone, name, org, desc, count, img, extra = '') {
+  const media = img ? `<img src="${img}" alt="${name}" loading="lazy">` : `<span class="ph">${name}</span>`;
+  const badge = `<span class="badge">${count ? num(count) + ' ' + t('photos') : t('comingSoon')}</span>`;
+  return `<button class="scard reveal ${extra}" data-open="${type}:${id}" aria-label="${name}">
+    <div class="sw" style="background:linear-gradient(135deg,${tone[0]},${tone[1]})">${media}${badge}</div>
+    <div class="sbody"><span class="org">${org}</span><h3>${name}</h3><p>${desc}</p><span class="go">${t('viewDetails')} <span class="arr">${t('arrow')}</span></span></div>
+  </button>`;
+}
 
-function renderGrid() {
-  const items = STONES.map((s, i) => ({ s, i })).filter(o => curCat === 'all' || o.s.cat === curCat);
-  $('grid').innerHTML = items.map(({ s, i }) => {
-    const c = CATS[s.cat];
-    const ps = photosOf(s.id);
-    const media = ps.length ? `<img src="${ps[0]}" alt="${s.name[LANG]}" loading="lazy">` : `<span class="ph-name">${s.name[LANG]}</span>`;
-    return `<article class="card reveal">
-      <div class="media" style="background:linear-gradient(135deg,${c.c1},${c.c2})" data-open="${i}">${media}<span class="badge">${ps.length ? num(ps.length) + ' ' + t('photos') : t('comingSoon')}</span></div>
-      <div class="body"><span class="cat">${c[LANG]}</span><h3>${s.name[LANG]}</h3><p class="fin">${s.finish[LANG]}</p>
-      <button class="more" data-open="${i}">${t('viewDetails')} <span class="arr">${t('arrow')}</span></button></div>
-    </article>`;
+function renderLibrary() {
+  $('tabs').innerHTML = Object.keys(CATS).map(c => {
+    const n = STONES.filter(s => s.cat === c).length;
+    return `<button class="tab${c === curCat ? ' on' : ''}" data-cat="${c}">${CATS[c][LANG]}<small>${num(n)}</small></button>`;
+  }).join('');
+
+  const q = query.trim().toLowerCase();
+  const list = STONES.filter(s => s.cat === curCat && (!q ||
+    s.name.fa.includes(q) || s.name.en.toLowerCase().includes(q) ||
+    s.origin.fa.includes(q) || s.origin.en.toLowerCase().includes(q)));
+
+  $('grid').innerHTML = list.length
+    ? list.map(s => {
+        const ps = photosOf(s.id);
+        return card('s', s.id, s.tone, L(s.name), L(s.origin), L(s.colour), ps.length, ps[0]);
+      }).join('')
+    : `<p class="empty">${t('noResult')}</p>`;
+  observeReveal();
+}
+
+function renderProducts() {
+  $('prodGrid').innerHTML = PRODUCTS.map(p => {
+    const ps = photosOf(p.id);
+    return card('p', p.id, p.tone, L(p.name), t('machined'), L(p.desc), ps.length, ps[0], 'prod');
   }).join('');
   observeReveal();
+}
+
+/* detail dialog with gallery */
+let gal = [], gi = 0, gTone = [], gName = '';
+let sx = null;
+
+function openDetail(type, id) {
+  const isStone = type === 's';
+  const item = (isStone ? STONES : PRODUCTS).find(x => x.id === id);
+  if (!item) return;
+  gName = L(item.name);
+
+  const fields = isStone
+    ? [[t('fOrigin'), L(item.origin)], [t('fColour'), L(item.colour)], [t('fUse'), L(item.use)]]
+    : [];
+  const list = isStone
+    ? (item.sorts[LANG].length ? [t('sorts'), item.sorts[LANG]] : null)
+    : [t('features'), item.features[LANG]];
+  const action = isStone
+    ? `<button class="btn primary" data-sample="${id}">${t('requestThis')}</button>`
+    : `<button class="btn primary" data-ask="${id}">${t('askProduct')}</button>`;
+
+  $('dInfo').innerHTML = `<span class="d-cat">${isStone ? CATS[item.cat][LANG] : t('machined')}</span>
+    <h3>${gName}</h3>
+    <p class="d-desc">${L(item.desc)}</p>
+    ${fields.length ? `<dl class="d-dl">${fields.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>` : ''}
+    ${list ? `<h4>${list[0]}</h4><ul class="d-list">${list[1].map(x => `<li>${x}</li>`).join('')}</ul>` : ''}
+    ${action}`;
+
+  gal = photosOf(id);
+  gi = 0;
+  gTone = item.tone;
+  renderGal();
+  $('dlg').classList.add('open');
+  $('dlg').setAttribute('aria-hidden', 'false');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeDlg() {
+  $('dlg').classList.remove('open');
+  $('dlg').setAttribute('aria-hidden', 'true');
+  document.body.style.overflow = '';
+}
+
+function renderGal() {
+  const n = gal.length;
+  $('gView').innerHTML = n
+    ? `<img class="gimg" src="${gal[gi]}" alt="${gName}">`
+    : `<div class="gph" style="background:linear-gradient(135deg,${gTone[0]},${gTone[1]})"><span>${gName}</span></div>`;
+  $('gPrev').style.display = n > 1 ? '' : 'none';
+  $('gNext').style.display = n > 1 ? '' : 'none';
+  $('gCount').style.display = n ? '' : 'none';
+  $('gCount').textContent = n ? `${num(gi + 1)} / ${num(n)}` : '';
+  $('gThumbs').style.display = n > 1 ? '' : 'none';
+  $('gThumbs').innerHTML = gal.map((src, k) => `<button class="${k === gi ? 'on' : ''}" data-th="${k}"><img src="${src}" alt=""></button>`).join('');
+}
+
+function gStep(d) {
+  if (gal.length < 2) return;
+  gi = (gi + d + gal.length) % gal.length;
+  renderGal();
 }
 
 /* raw to polished slider */
@@ -711,193 +804,71 @@ function rpSet() {
 }
 rpRange.addEventListener('input', rpSet);
 
-/* stone disc, driven by scroll */
-const stonesEl = $('stones');
-const N = STONES.length;
-let cur = -1;
+/* search and clicks */
+$('search').addEventListener('input', e => { query = e.target.value; renderLibrary(); });
 
-function discPoly(raw) {
-  const n = 28, pts = [];
-  for (let k = 0; k < n; k++) {
-    const a = 2 * Math.PI * k / n;
-    const r = raw ? 50 - (k % 2 ? 6 : 1) - Math.random() * 5 : 50;
-    pts.push(`${(50 + r * Math.cos(a)).toFixed(1)}% ${(50 + r * Math.sin(a)).toFixed(1)}%`);
-  }
-  return `polygon(${pts.join(',')})`;
+function goContact() {
+  $('contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }
 
-function infoHTML(s) {
-  return `<p class="spec-cat">${CATS[s.cat][LANG]}</p>
-    <h3 class="spec-name">${s.name[LANG]}</h3>
-    <p class="spec-desc">${s.desc[LANG]}</p>
-    <dl class="spec-dl"><dt>${t('finish')}</dt><dd>${s.finish[LANG]}</dd><dt>${t('use')}</dt><dd>${s.use[LANG]}</dd></dl>
-    <h4>${t('sorts')}</h4>
-    <ul class="spec-sorts">${s.sorts[LANG].map(x => `<li>${x}</li>`).join('')}</ul>`;
-}
-
-function setStone(i) {
-  cur = i;
-  const s = STONES[i], c = CATS[s.cat], d = $('disk'), photo = photosOf(s.id)[0];
-  const first = document.querySelector('#list button');
-  document.querySelectorAll('#list button').forEach((b, k) => b.classList.toggle('on', k === i));
-  const on = document.querySelector('#list button.on');
-  if (on && first && on.offsetTop !== first.offsetTop && $('list').scrollHeight > $('list').clientHeight + 1) {
-    $('list').scrollTop = Math.max(0, on.offsetTop - ($('list').clientHeight - on.offsetHeight) / 2);
-  }
-
-  d.style.transition = 'none';
-  d.classList.remove('pol');
-  d.style.clipPath = discPoly(true);
-  d.style.backgroundImage = photo ? `url("${photo}")` : `linear-gradient(135deg, ${c.c1}, ${c.c2})`;
-  $('diskName').textContent = photo ? '' : s.name[LANG];
-  $('spec').innerHTML = infoHTML(s) + `<button class="btn small" data-open="${i}">${t('viewDetails')} <span class="arr">${t('arrow')}</span></button>`;
-  void d.offsetWidth;
-  d.style.transition = '';
-
-  requestAnimationFrame(() => requestAnimationFrame(() => {
-    d.style.clipPath = discPoly(false);
-    d.classList.add('pol');
-  }));
-}
-
-function stoneTop() {
-  return stonesEl.getBoundingClientRect().top + scrollY;
-}
-
-function scrollToStone(i) {
-  const H = stonesEl.offsetHeight - innerHeight;
-  scrollTo({ top: stoneTop() + (i + 0.5) / N * H, behavior: reduce ? 'auto' : 'smooth' });
-}
-
-addEventListener('scroll', () => {
-  $('progress').style.width = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100) + '%';
-  const H = stonesEl.offsetHeight - innerHeight;
-  const p = Math.min(0.9999, Math.max(0, (scrollY - stoneTop()) / H));
-  const i = Math.floor(p * N);
-  if (i !== cur) setStone(i);
-}, { passive: true });
-
-/* lightbox */
-/* machined products: balusters and tee connectors. Photos: MIMG['column-marble'] = 'images/column-marble.jpg' */
-const MIMG = {};
-let curKind = 'column';
-
-function renderMachined() {
-  $('mTabs').innerHTML = ['column', 'tee'].map(k =>
-    `<button class="chip${k === curKind ? ' on' : ''}" data-kind="${k}">${t(k === 'column' ? 'kColumn' : 'kTee')}</button>`).join('');
-  const kindName = t(curKind === 'column' ? 'kColumn' : 'kTee');
-  const desc = t(curKind === 'column' ? 'mDescColumn' : 'mDescTee');
-  $('mGrid').innerHTML = Object.keys(CATS).map(c => {
-    const cat = CATS[c], key = `${curKind}-${c}`, title = `${kindName} ${cat[LANG]}`;
-    const media = MIMG[key] ? `<img src="${MIMG[key]}" alt="${title}" loading="lazy">` : `<span class="ph-name">${title}</span>`;
-    return `<article class="mcard reveal">
-      <div class="media" style="background:linear-gradient(135deg,${cat.c1},${cat.c2})">${media}</div>
-      <div class="body"><span class="mat-tag">${cat[LANG]}</span><h3>${title}</h3><p>${desc}</p></div>
-    </article>`;
-  }).join('');
-  observeReveal();
-}
-
-let lbSi = 0, lbI = 0, sx = null;
-const lb = $('lb');
-
-function openLb(i) {
-  lbSi = i;
-  lbI = 0;
-  lb.classList.add('open');
-  lb.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
-  renderLb();
-}
-
-function closeLb() {
-  lb.classList.remove('open');
-  lb.setAttribute('aria-hidden', 'true');
-  document.body.style.overflow = '';
-}
-
-function renderLb() {
-  const s = STONES[lbSi], ps = photosOf(s.id), n = ps.length, c = CATS[s.cat];
-  $('lbTitle').textContent = s.name[LANG];
-  $('lbCount').textContent = n ? `${num(lbI + 1)} / ${num(n)}` : '';
-  $('lbView').innerHTML = n
-    ? `<img class="lb-img" src="${ps[lbI]}" alt="${s.name[LANG]}">`
-    : `<div class="lb-ph" style="background:linear-gradient(135deg,${c.c1},${c.c2})"><span>${s.name[LANG]}</span><small>${t('comingSoon')}</small></div>`;
-  $('lbPrev').textContent = t('prev');
-  $('lbNext').textContent = t('next');
-  $('lbPrev').style.visibility = n > 1 ? 'visible' : 'hidden';
-  $('lbNext').style.visibility = n > 1 ? 'visible' : 'hidden';
-  $('lbThumbs').innerHTML = ps.map((p, k) => `<button class="${k === lbI ? 'on' : ''}" data-th="${k}"><img src="${p}" alt=""></button>`).join('');
-  $('lbThumbs').classList.toggle('show', n > 1);
-  $('lbInfo').innerHTML = infoHTML(s) + `<button class="btn primary" data-sample="${s.id}">${t('requestThis')}</button>`;
-}
-
-function lbStep(d) {
-  const n = photosOf(STONES[lbSi].id).length;
-  if (n < 2) return;
-  lbI = (lbI + d + n) % n;
-  renderLb();
-}
-
-$('lbClose').addEventListener('click', closeLb);
-$('lbPrev').addEventListener('click', () => lbStep(-1));
-$('lbNext').addEventListener('click', () => lbStep(1));
-$('lbThumbs').addEventListener('click', e => {
-  const b = e.target.closest('[data-th]');
-  if (b) { lbI = +b.dataset.th; renderLb(); }
-});
-$('lbView').addEventListener('click', e => {
-  const img = e.target.closest('.lb-img');
-  if (img) img.classList.toggle('zoomed');
-});
-$('lbView').addEventListener('pointermove', e => {
-  const img = $('lbView').querySelector('.lb-img.zoomed');
-  if (!img) return;
-  const r = $('lbView').getBoundingClientRect();
-  img.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`;
-});
-$('lbStage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
-$('lbStage').addEventListener('touchend', e => {
-  if (sx === null) return;
-  const dx = e.changedTouches[0].clientX - sx;
-  sx = null;
-  if (Math.abs(dx) > 50 && !$('lbView').querySelector('.zoomed')) lbStep(dx < 0 ? 1 : -1);
-});
-document.addEventListener('keydown', e => {
-  if (!lb.classList.contains('open')) return;
-  if (e.key === 'Escape') closeLb();
-  if (e.key === 'ArrowLeft') lbStep(-1);
-  if (e.key === 'ArrowRight') lbStep(1);
-});
-
-/* clicks */
 document.addEventListener('click', e => {
   const open = e.target.closest('[data-open]');
-  if (open) return openLb(+open.dataset.open);
-  const idx = e.target.closest('[data-idx]');
-  if (idx) return scrollToStone(+idx.dataset.idx);
+  if (open) {
+    const [type, id] = open.dataset.open.split(':');
+    return openDetail(type, id);
+  }
   const cat = e.target.closest('[data-cat]');
   if (cat) {
     curCat = cat.dataset.cat;
-    document.querySelectorAll('[data-cat]').forEach(b => b.classList.toggle('on', b === cat));
-    return renderGrid();
+    return renderLibrary();
   }
-  const kind = e.target.closest('[data-kind]');
-  if (kind) { curKind = kind.dataset.kind; return renderMachined(); }
   const sample = e.target.closest('[data-sample]');
   if (sample) {
-    closeLb();
+    closeDlg();
     $('fStone').value = sample.dataset.sample;
-    $('contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    return goContact();
+  }
+  const ask = e.target.closest('[data-ask]');
+  if (ask) {
+    const p = PRODUCTS.find(x => x.id === ask.dataset.ask);
+    closeDlg();
+    $('fNotes').value = L(p.name);
+    return goContact();
   }
 });
-$('disk').addEventListener('click', () => openLb(cur));
+
+/* gallery controls */
+$('dClose').addEventListener('click', closeDlg);
+$('dlg').addEventListener('click', e => { if (e.target === $('dlg')) closeDlg(); });
+$('gPrev').addEventListener('click', () => gStep(LANG === 'fa' ? 1 : -1));
+$('gNext').addEventListener('click', () => gStep(LANG === 'fa' ? -1 : 1));
+$('gThumbs').addEventListener('click', e => {
+  const b = e.target.closest('[data-th]');
+  if (b) { gi = +b.dataset.th; renderGal(); }
+});
+$('gView').addEventListener('click', e => {
+  const img = e.target.closest('.gimg');
+  if (img) img.classList.toggle('zoomed');
+});
+$('gStage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+$('gStage').addEventListener('touchend', e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx;
+  sx = null;
+  if (Math.abs(dx) > 50 && !$('gView').querySelector('.zoomed')) gStep(dx < 0 ? 1 : -1);
+});
+document.addEventListener('keydown', e => {
+  if (!$('dlg').classList.contains('open')) return;
+  if (e.key === 'Escape') closeDlg();
+  if (e.key === 'ArrowLeft') gStep(LANG === 'fa' ? 1 : -1);
+  if (e.key === 'ArrowRight') gStep(LANG === 'fa' ? -1 : 1);
+});
 
 /* contact form: nothing is stored */
 function requestMessage() {
   const val = id => $(id).value.trim() || '-';
   const sel = $('fStone').value;
-  const stone = sel ? STONES.find(s => s.id === sel).name[LANG] : '-';
+  const stone = sel ? L(STONES.find(s => s.id === sel).name) : '-';
   const use = $('fUse').value ? t('u_' + $('fUse').value) : '-';
   return [
     t('mLead'),
@@ -922,6 +893,11 @@ $('btnTg').addEventListener('click', () => {
     .then(() => toast(t('copied')))
     .catch(() => toast(t('copyFail')));
 });
+
+/* scroll progress */
+addEventListener('scroll', () => {
+  $('progress').style.width = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight) * 100) + '%';
+}, { passive: true });
 
 /* dust particles in the background */
 function dust() {
@@ -948,7 +924,7 @@ function dust() {
       if (d.x > W + 5) d.x = -5;
       c.beginPath();
       c.arc(d.x, d.y, d.r, 0, Math.PI * 2);
-      c.fillStyle = `rgba(139,111,71,${d.a})`;
+      c.fillStyle = `rgba(138,106,60,${d.a})`;
       c.fill();
     }
     requestAnimationFrame(frame);
