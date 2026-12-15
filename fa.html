@@ -308,11 +308,17 @@ html:not(.js) .hero-kicker,html:not(.js) .hero-process,html:not(.js) .hero-sub,h
 html:not(.js) .word{opacity:1;transform:none;filter:none;animation:none}
 html:not(.js) .hero-column-art .hero-piece{animation:none}
 html:not(.js) .reveal{opacity:1;transform:none;transition:none}
+.skip-link{position:fixed;top:8px;inset-inline-start:8px;z-index:401;transform:translateY(-160%);padding:10px 16px;border-radius:8px;background:#fff;color:#171310;font-weight:600;text-decoration:none}.skip-link:focus{transform:translateY(0);outline:3px solid var(--acc);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.dclose{width:44px;height:44px}
+.form textarea{line-height:1.5}
+@media(max-width:760px){html{scroll-padding-top:190px}.hero{padding-top:184px}}
 </style>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
 <body>
+<a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
 
 <div class="loader" id="loader">
   <div class="loader-brand"><span class="le">SAFA PARS</span><span class="lf">صفا پارس</span></div>
@@ -320,12 +326,12 @@ html:not(.js) .reveal{opacity:1;transform:none;transition:none}
   <p class="loader-slogan" id="loaderSlogan"></p>
 </div>
 
-<canvas id="dust"></canvas>
+<canvas id="dust" aria-hidden="true"></canvas>
 <div id="progress"></div>
 
 <header class="top">
   <a class="brand" href="#home"><span class="brand-en">SAFA PARS</span><span class="brand-fa">صفا پارس</span></a>
-  <nav class="menu">
+  <nav class="menu" aria-label="ناوبری اصلی">
     <a href="#library" data-i="navLibrary">کتابخانه‌ی سنگ</a>
     <a href="#machined" data-i="navMachined">ستون‌های سفارشی</a>
     <a href="#b2b" data-i="navB2b">برای معماران</a>
@@ -340,7 +346,7 @@ html:not(.js) .reveal{opacity:1;transform:none;transition:none}
   </div>
 </header>
 
-<main>
+<main id="main-content" tabindex="-1">
   <section class="hero" id="home">
     <div class="hero-glow"></div>
     <div class="hero-copy">
@@ -473,6 +479,7 @@ html:not(.js) .reveal{opacity:1;transform:none;transition:none}
       <input class="search" id="search" type="search" aria-label="جستجوی سنگ بر اساس نام یا منطقه">
     </div>
     <div class="grid" id="grid"></div>
+    <p class="sr-only" id="catalogueStatus" role="status" aria-live="polite" aria-atomic="true"></p>
     <details class="stone-all reveal">
       <summary data-i="libAll">همه‌ی سنگ‌های کاتالوگ، با منشأ و سورت</summary>
       <ul class="stone-index">
@@ -540,20 +547,20 @@ html:not(.js) .reveal{opacity:1;transform:none;transition:none}
   <section class="sec" id="b2b">
     <h2 class="sec-title reveal" data-i="b2bTitle">برای معماران، پیمانکاران و واردکنندگان</h2>
     <p class="sec-sub reveal" data-i="b2bSub">اطلاعات پروژه برای انتخاب سنگ ایرانی: جنس، منشأ، سورت، پرداخت و ابعاد موردنیاز.</p>
-    <div class="b2b-grid" id="b2bGrid"></div>
+    <div class="b2b-grid" id="b2bGrid"><article class="b2b-card reveal"><span class="b2b-n">۰۱</span><h3>مقایسه‌ی انواع سنگ</h3><p>تراورتن، مرمریت و چینی ایرانی را بر اساس منشأ، رنگ، کاربرد و سورت‌های درج‌شده در کاتالوگ بررسی کنید.</p></article><article class="b2b-card reveal"><span class="b2b-n">۰۲</span><h3>استعلام ستون سفارشی</h3><p>کاتالوگ سه گروه سنگ را برای بررسی ستون معرفی می‌کند؛ امکان اجرا را با توجه به نقشه و جزئیات پروژه مستقیماً تأیید بگیرید.</p></article><article class="b2b-card reveal"><span class="b2b-n">۰۳</span><h3>ارسال اطلاعات پروژه</h3><p>سنگ، پرداخت، کاربرد و متراژ را در پیام واتساپ یا تلگرام بنویسید.</p></article><article class="b2b-card reveal"><span class="b2b-n">۰۴</span><h3>استعلام بین‌المللی</h3><p>مقصد و مقدار را در پیام بنویسید و موجودی، زمان‌بندی و شرایط حمل را برای همان سفارش تأیید بگیرید.</p></article></div>
     <p class="sec-cta reveal"><a class="btn primary" href="#contact" data-i="b2bCta">درخواست نمونه یا استعلام پروژه</a></p>
   </section>
 
   <section class="sec" id="process">
     <h2 class="sec-title reveal" data-i="processTitle">آماده‌سازی استعلام ستون سفارشی</h2>
     <p class="sec-lead" data-i="processLead">برای بررسی درخواست، کاربرد، نام سنگ و نمونه، نقشه‌ی اندازه‌گذاری‌شده، پرداخت، دامنه‌ی تحویل و زمان موردنیاز را مشخص کنید. طراحی سازه‌ای باید با مهندس پروژه تأیید شود.</p>
-    <div class="steps" id="steps"></div>
+    <div class="steps" id="steps"><div class="step reveal"><span class="step-n">01</span><h3>کاربرد</h3><p>فضای نصب، نقش تزئینی یا سازه‌ای و شرایط داخلی یا بیرونی را مشخص کنید.</p></div><div class="step reveal"><span class="step-n">02</span><h3>جنس و نمونه</h3><p>نام سنگ و سورت را بنویسید و نمونه یا تصویر همان محموله را برای تأیید در نظر بگیرید.</p></div><div class="step reveal"><span class="step-n">03</span><h3>نقشه و ابعاد</h3><p>ارتفاع، عرض یا قطر، نسبت پایه و بدنه و سرستون، تعداد و جزئیات اتصال را ثبت کنید.</p></div><div class="step reveal"><span class="step-n">04</span><h3>پرداخت و حدود کار</h3><p>پرداخت سطح و نیازهای مربوط به حمل، بسته‌بندی یا نصب را جداگانه ذکر کنید.</p></div><div class="step reveal"><span class="step-n">05</span><h3>مقصد و زمان</h3><p>شهر تحویل و بازه‌ی زمانی موردنیاز را بنویسید تا امکان بررسی سفارش مشخص باشد.</p></div></div>
   </section>
 
   <section class="sec" id="faq">
     <h2 class="sec-title reveal" data-i="faqTitle">پرسش‌های رایج</h2>
     <p class="sec-sub reveal" data-i="faqSub">اطلاعات لازم برای شروع استعلام سنگ.</p>
-    <div class="faq-wrap" id="faqList"></div>
+    <div class="faq-wrap" id="faqList"><details class="faq-item reveal"><summary>چه سنگ‌هایی در کاتالوگ هستند؟</summary><p>تراورتن، مرمریت و چینی. در هر مدخل، منشأ، رنگ، کاربرد و سورت‌های ثبت‌شده آمده است.</p></details><details class="faq-item reveal"><summary>ستون سنگی سفارشی تولید می‌کنید؟</summary><p>در وب‌سایت ستون سفارشی به‌عنوان گزینه‌ی استعلام معرفی شده است؛ ابعاد، جنس و جزئیات را بفرستید تا امکان اجرا و شرایط سفارش تأیید شود.</p></details><details class="faq-item reveal"><summary>چطور درباره‌ی نمونه سؤال کنم؟</summary><p>سنگ و سورت را در فرم انتخاب کنید و پیام را از واتساپ یا تلگرام بفرستید. موجودی نمونه و امکان ارسال را با تیم هماهنگ کنید.</p></details><details class="faq-item reveal"><summary>سفارش بین‌المللی را بررسی می‌کنید؟</summary><p>مقصد و مقدار را بنویسید و موجودی، زمان آماده‌سازی و شرایط حمل را برای همان سفارش تأیید بگیرید.</p></details><details class="faq-item reveal"><summary>برای استعلام قیمت چه اطلاعاتی بدهم؟</summary><p>سنگ، سورت، پرداخت، ابعاد، مقدار و مقصد پروژه را بنویسید. قیمت به جنس و حجم سفارش بستگی دارد.</p></details></div>
   </section>
 
   <section class="sec" id="contact">
@@ -600,7 +607,7 @@ html:not(.js) .reveal{opacity:1;transform:none;transition:none}
   <small>© <span id="year"></span> SAFA PARS · صفا پارس</small>
 </footer>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-hidden="true">
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dTitle">
   <div class="dbox">
     <button class="dclose" id="dClose" aria-label="close">✕</button>
     <div class="gal">
@@ -616,7 +623,7 @@ html:not(.js) .reveal{opacity:1;transform:none;transition:none}
   </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
 
 <script>
 const LANG = /fa(\.html)?$/.test(location.pathname) ? 'fa' : 'en';
@@ -848,7 +855,13 @@ const PRODUCTS = [
 ];
 
 /* Catalog photos: only add an image when it is verified for that exact stone or reuse permission is granted. */
-const PHOTOS = [];
+const PHOTOS = [
+  { id: 'dehshir', src: 'photos/dehshir-01.jpeg' },
+  { id: 'dehshir', src: 'photos/dehshir-02.jpeg' },
+  { id: 'dehshir', src: 'photos/dehshir-03.jpeg' },
+  { id: 'dehshir', src: 'photos/dehshir-04.jpeg' },
+  { id: 'dehshir', src: 'photos/dehshir-05.jpeg' }
+];
 
 const FEATURED_TRAVERTINES = ['atashkooh', 'abbasabad', 'dehshir', 'isfahan-travertine'];
 
@@ -1424,6 +1437,67 @@ setTimeout(hideLoader, 2200);
 
 init();
 document.documentElement.classList.add('js');
+
+/* Give generated catalogue controls accessible state and announce filter results. */
+function syncCatalogueAccessibility() {
+  document.querySelectorAll('#tabs [data-cat]').forEach(button => {
+    button.type = 'button';
+    button.setAttribute('aria-pressed', String(button.classList.contains('on')));
+    button.setAttribute('aria-controls', 'grid');
+  });
+  document.querySelectorAll('#grid .scard, #prodGrid .scard, #sampleGrid .sample-card').forEach(button => {
+    button.type = 'button';
+  });
+  const count = $('grid').querySelectorAll('.scard').length;
+  $('catalogueStatus').textContent = LANG === 'fa' ? `${num(count)} مورد در نتایج` : `${num(count)} results found`;
+}
+const catalogueAccessibilityObserver = new MutationObserver(syncCatalogueAccessibility);
+catalogueAccessibilityObserver.observe($('tabs'), { childList: true, subtree: true });
+catalogueAccessibilityObserver.observe($('grid'), { childList: true, subtree: true });
+syncCatalogueAccessibility();
+$('gPrev').setAttribute('aria-label', LANG === 'fa' ? 'تصویر قبلی' : 'Previous image');
+$('gNext').setAttribute('aria-label', LANG === 'fa' ? 'تصویر بعدی' : 'Next image');
+
+/* Give the detail dialog a name, move focus into it, and keep keyboard focus inside. */
+let dialogTrigger = null;
+const originalOpenDetail = openDetail;
+openDetail = function (type, id) {
+  dialogTrigger = document.activeElement;
+  originalOpenDetail(type, id);
+  const title = $('dInfo').querySelector('h3');
+  if (title) title.id = 'dTitle';
+  $('dlg').setAttribute('aria-labelledby', 'dTitle');
+  $('dClose').focus();
+};
+const originalCloseDlg = closeDlg;
+closeDlg = function () {
+  originalCloseDlg();
+  if (dialogTrigger && dialogTrigger.isConnected) dialogTrigger.focus();
+  dialogTrigger = null;
+};
+$('dClose').addEventListener('click', () => {
+  if (dialogTrigger && dialogTrigger.isConnected) dialogTrigger.focus();
+  dialogTrigger = null;
+});
+document.addEventListener('keydown', event => {
+  if (!$('dlg').classList.contains('open') || event.key !== 'Tab') return;
+  const focusable = [...$('dlg').querySelectorAll('button:not([disabled]),a[href],input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])')]
+    .filter(element => element.getClientRects().length);
+  if (!focusable.length) { event.preventDefault(); return; }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
+  else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+});
+document.addEventListener('click', event => {
+  const anchor = event.target.closest('a[href^="#"]');
+  if (anchor && $('dlg').classList.contains('open')) {
+    closeDlg();
+    requestAnimationFrame(() => anchor.focus({ preventScroll: true }));
+  } else if (event.target.closest('[data-sample], [data-ask]')) {
+    requestAnimationFrame(() => $('fName').focus({ preventScroll: true }));
+  }
+});
 </script>
 </body>
 </html>
