@@ -294,6 +294,14 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
   .hero-kicker,.hero-process,.hero-sub,.hero-btns,.loader-slogan{opacity:1}
   .loader-line{width:160px}
 }
+@media(max-width:760px){html[dir=ltr] .menu{-webkit-mask-image:linear-gradient(to left,transparent,black 22px);mask-image:linear-gradient(to left,transparent,black 22px)}html[dir=rtl] .menu{-webkit-mask-image:linear-gradient(to right,transparent,black 22px);mask-image:linear-gradient(to right,transparent,black 22px)}}
+/* Progressive enhancement: preserve readable content when scripts do not run. */
+html:not(.js) .loader{display:none}
+html:not(.js) .loader-slogan{opacity:1;animation:none}
+html:not(.js) .hero-kicker,html:not(.js) .hero-process,html:not(.js) .hero-sub,html:not(.js) .hero-btns{opacity:1;animation:none}
+html:not(.js) .word{opacity:1;transform:none;filter:none;animation:none}
+html:not(.js) .hero-column-art .hero-piece{animation:none}
+html:not(.js) .reveal{opacity:1;transform:none;transition:none}
 </style>
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -492,7 +500,7 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
 
   <section class="sec" id="materials">
     <h2 class="sec-title reveal">Stone types and selection notes</h2>
-    <p class="sec-lead">This catalogue groups entries into four stone materials. Appearance, finish response and technical performance vary by stone and lot; confirm the selected sample and relevant technical data against the project use before specification.</p>
+    <p class="sec-lead">This catalogue groups entries into three stone material groups. Appearance, finish response and technical performance vary by stone and lot; confirm the selected sample and relevant technical data against the project use before specification.</p>
     <div class="b2b-grid">
       <article class="b2b-card">
         <h3>Travertine</h3>
@@ -839,9 +847,9 @@ const FEATURED_TRAVERTINES = ['atashkooh', 'abbasabad', 'dehshir', 'isfahan-trav
 
 const T = {
   fa: {
-    title: 'صفا پارس | تراورتن ایرانی و ستون سنگی سفارشی',
+    title: 'صفا پارس | تراورتن ایرانی و ستون (صراحی) سنگی سفارشی',
     slogan: 'از دل تراورتن تا معماری ماندگار',
-    heroTitle: 'تراورتن ایرانی و ستون سنگی سفارشی',
+    heroTitle: 'تراورتن ایرانی و ستون (صراحی) سنگی سفارشی',
     heroKicker: 'کاتالوگ تراورتن ایرانی و ستون سفارشی',
     heroProcess: 'تراورتن ایرانی و گزینه‌های استعلام ستون سنگی از مرمریت، تراورتن و چینی؛ امکان اجرا را پیش از سفارش تأیید کنید.',
     factStones: 'نوع سنگ در کاتالوگ',
@@ -864,7 +872,7 @@ const T = {
     b2bCta: 'درخواست نمونه یا استعلام پروژه',
     b2bCards: [
       { n: '۰۱', t: 'مقایسه‌ی انواع سنگ', d: 'تراورتن، مرمریت و چینی ایرانی را بر اساس منشأ، رنگ، کاربرد و سورت‌های درج‌شده در کاتالوگ بررسی کنید.' },
-      { n: '۰۲', t: 'استعلام ستون سفارشی', d: 'کاتالوگ چهار جنس را برای بررسی ستون معرفی می‌کند؛ امکان اجرا را با توجه به نقشه و جزئیات پروژه مستقیماً تأیید بگیرید.' },
+      { n: '۰۲', t: 'استعلام ستون سفارشی', d: 'کاتالوگ سه گروه سنگ را برای بررسی ستون معرفی می‌کند؛ امکان اجرا را با توجه به نقشه و جزئیات پروژه مستقیماً تأیید بگیرید.' },
       { n: '۰۳', t: 'ارسال اطلاعات پروژه', d: 'سنگ، پرداخت، کاربرد و متراژ را در پیام واتساپ یا تلگرام بنویسید.' },
       { n: '۰۴', t: 'استعلام بین‌المللی', d: 'مقصد و مقدار را در پیام بنویسید و موجودی، زمان‌بندی و شرایط حمل را برای همان سفارش تأیید بگیرید.' }
     ],
@@ -906,7 +914,7 @@ const T = {
     sorts: 'سورت‌های رایج',
     features: 'ویژگی‌ها',
     machined: 'ستون سفارشی',
-    mTitle: 'ستون‌های سنگی سفارشی',
+    mTitle: 'ستون‌های (صراحی) سنگی سفارشی',
     mSub: 'امکان استعلام ستون سفارشی با مرمریت، تراورتن و چینی؛ قابلیت اجرا را پیش از سفارش تأیید کنید.',
     mMat: 'جنس‌های درج‌شده برای استعلام ستون',
     mats: ['مرمریت', 'تراورتن', 'چینی'],
@@ -965,7 +973,7 @@ const T = {
     b2bCta: 'Request a sample or project quote',
     b2bCards: [
       { n: '01', t: 'Compare stone varieties', d: 'Browse the catalogue by material, listed origin, colour, application and recorded sorts.' },
-      { n: '02', t: 'Enquire about a custom column', d: 'The site lists four materials for column enquiries; ask the team to confirm feasibility against your drawing and project requirements.' },
+      { n: '02', t: 'Enquire about a custom column', d: 'The site lists three material groups for column enquiries; ask the team to confirm feasibility against your drawing and project requirements.' },
       { n: '03', t: 'Send a project brief', d: 'Share your chosen stone, finish, application and area through WhatsApp or Telegram.' },
       { n: '04', t: 'International enquiries', d: 'Include destination and quantity, then ask the team to verify availability, timing and freight terms for that order.' }
     ],
@@ -1094,7 +1102,16 @@ function init() {
     if (translation !== undefined) el.textContent = translation;
   });
   $('loaderSlogan').textContent = t('slogan');
-  $('heroTitle').innerHTML = t('heroTitle').split(' ').map((w, i) => `<span class="word" style="--i:${i}">${w}</span>`).join(' ');
+  const heroTitle = $('heroTitle');
+  const heroWords = t('heroTitle').split(' ');
+  heroTitle.setAttribute('aria-label', t('heroTitle'));
+  heroTitle.replaceChildren(...heroWords.flatMap((word, i) => {
+    const span = document.createElement('span');
+    span.className = 'word';
+    span.style.setProperty('--i', i);
+    span.textContent = word;
+    return i ? [document.createTextNode(' '), span] : [span];
+  }));
   $('search').placeholder = t('searchPh');
   $('fNotes').placeholder = t('notesPh');
   $('gPrev').textContent = t('prev');
@@ -1433,6 +1450,7 @@ document.addEventListener('DOMContentLoaded', hideLoader, { once: true });
 setTimeout(hideLoader, 2200);
 
 init();
+document.documentElement.classList.add('js');
 </script>
 </body>
 </html>
