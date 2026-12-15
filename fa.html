@@ -68,7 +68,7 @@ main,footer{position:relative;z-index:1}
 .menu a{display:inline-flex;align-items:center;min-height:44px;padding-inline:4px;text-decoration:none;font-size:.92rem;color:var(--mut);white-space:nowrap}
 .menu a:hover{color:var(--fg)}
 .lang{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid var(--acc);text-decoration:none;padding:6px 16px;border-radius:999px;font-size:.9rem;white-space:nowrap}
-@media(max-width:760px){.top{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 10px;padding:8px 4vw}.brand{grid-column:1;grid-row:1;min-width:0}.menu{grid-column:1/-1;grid-row:2;order:initial;width:100%;min-width:0;max-width:100%;justify-content:flex-start;gap:13px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}.menu a{flex:0 0 auto;font-size:.8rem}.top>div{grid-column:2;grid-row:1;min-width:0;gap:6px!important;flex-wrap:nowrap}.top .btn.small{min-height:44px;padding:7px 10px;font-size:.72rem}.lang{padding:6px 12px;font-size:.82rem}}
+@media(max-width:760px){.top{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:8px 10px;padding:8px 4vw}.brand{grid-column:1;grid-row:1;min-width:0}.menu{grid-column:1/-1;grid-row:2;order:initial;width:100%;min-width:0;max-width:100%;justify-content:flex-start;gap:6px 13px;flex-wrap:wrap;overflow-x:visible;overscroll-behavior-x:contain}.menu a{flex:0 0 auto;font-size:.8rem}.top>div{grid-column:2;grid-row:1;min-width:0;gap:6px!important;flex-wrap:nowrap}.top .btn.small{min-height:44px;padding:7px 10px;font-size:.72rem}.lang{padding:6px 12px;font-size:.82rem}}
 
 /* buttons */
 .btn{display:inline-block;margin:6px;padding:13px 28px;border:1px solid var(--acc);border-radius:999px;text-decoration:none;transition:transform .3s,background .3s,color .3s;cursor:pointer;background:transparent}
@@ -295,7 +295,7 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
   .hero-kicker,.hero-process,.hero-sub,.hero-btns,.loader-slogan{opacity:1}
   .loader-line{width:160px}
 }
-@media(max-width:760px){html[dir=ltr] .menu{-webkit-mask-image:linear-gradient(to left,transparent,black 22px);mask-image:linear-gradient(to left,transparent,black 22px)}html[dir=rtl] .menu{-webkit-mask-image:linear-gradient(to right,transparent,black 22px);mask-image:linear-gradient(to right,transparent,black 22px)}}
+@media(max-width:760px){html[dir=ltr] .menu{-webkit-mask-image:none;mask-image:none}html[dir=rtl] .menu{-webkit-mask-image:none;mask-image:none}}
 /* Progressive enhancement: preserve readable content when scripts do not run. */
 html:not(.js) .loader{display:none}
 html:not(.js) .loader-slogan{opacity:1;animation:none}
