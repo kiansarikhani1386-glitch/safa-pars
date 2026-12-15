@@ -1,0 +1,9 @@
+# Netlify redirect rules — normalise duplicate URLs so Google indexes one version of each page.
+# Keep this file at the repository root; Netlify reads it before serving any file.
+
+# One canonical URL per page: the extensionless, slash-normalised version.
+/index.html                                  /                                              301!
+/fa                                          /fa.html                                       301!
+/fa/                                         /fa.html                                       301!
+/stone-columns-custom-selection              /stone-columns-custom-selection/                301!
+/stone-columns-custom-selection/index.html    /stone-columns-custom-selection/                301!

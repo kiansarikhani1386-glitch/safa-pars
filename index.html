@@ -8,28 +8,28 @@
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="Safa Pars">
 <meta http-equiv="content-language" content="en">
-<link rel="canonical" href="https://safa-pars.netlify.app/">
-<link rel="alternate" hreflang="en" href="https://safa-pars.netlify.app/">
-<link rel="alternate" hreflang="fa" href="https://safa-pars.netlify.app/fa.html">
-<link rel="alternate" hreflang="x-default" href="https://safa-pars.netlify.app/">
+<link rel="canonical" href="https://safapars.ir/">
+<link rel="alternate" hreflang="en" href="https://safapars.ir/">
+<link rel="alternate" hreflang="fa" href="https://safapars.ir/fa.html">
+<link rel="alternate" hreflang="x-default" href="https://safapars.ir/">
 <meta name="theme-color" content="#faf9f6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Safa Pars">
 <meta property="og:title" content="Safa Pars | Iranian Travertine &amp; Custom Stone Columns">
 <meta property="og:description" content="Explore Iranian travertine, marmarite and crystalline marble, plus custom stone-column enquiry options. Check listed origins and sorts.">
-<meta property="og:url" content="https://safa-pars.netlify.app/">
+<meta property="og:url" content="https://safapars.ir/">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="fa_IR">
-<meta property="og:image" content="https://safa-pars.netlify.app/og-image.jpg">
+<meta property="og:image" content="https://safapars.ir/og-image.jpg">
 <meta property="og:image:width" content="2560">
 <meta property="og:image:height" content="1600">
 <meta property="og:image:alt" content="Safa Pars — Iranian Travertine &amp; Custom Stone Columns">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://safa-pars.netlify.app/og-image.jpg">
+<meta name="twitter:image" content="https://safapars.ir/og-image.jpg">
 <meta name="twitter:title" content="Safa Pars | Iranian Travertine &amp; Custom Stone Columns">
 <meta name="twitter:description" content="Iranian travertine, marmarite and crystalline marble, with custom stone-column enquiry options.">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://safa-pars.netlify.app/#organization","name":"Safa Pars","alternateName":["SAFA PARS","صفا پارس"],"url":"https://safa-pars.netlify.app/","description":"Safa Pars catalogue of Iranian travertine, marmarite and crystalline marble, with custom stone-column enquiries.","email":"safaparsstone@gmail.com","telephone":"+989172014135","sameAs":["https://www.instagram.com/safapars.stone/"],"contactPoint":{"@type":"ContactPoint","telephone":"+989172014135","email":"safaparsstone@gmail.com","contactType":"sales","availableLanguage":["English","Persian"]}},{"@type":"WebSite","@id":"https://safa-pars.netlify.app/#website","url":"https://safa-pars.netlify.app/","name":"Safa Pars","alternateName":"صفا پارس","publisher":{"@id":"https://safa-pars.netlify.app/#organization"},"inLanguage":"en"}]}
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://safapars.ir/#organization","name":"Safa Pars","alternateName":["SAFA PARS","صفا پارس"],"url":"https://safapars.ir/","description":"Safa Pars catalogue of Iranian travertine, marmarite and crystalline marble, with custom stone-column enquiries.","email":"safaparsstone@gmail.com","telephone":"+989172014135","sameAs":["https://www.instagram.com/safapars.stone/"],"contactPoint":{"@type":"ContactPoint","telephone":"+989172014135","email":"safaparsstone@gmail.com","contactType":"sales","availableLanguage":["English","Persian"]}},{"@type":"WebSite","@id":"https://safapars.ir/#website","url":"https://safapars.ir/","name":"Safa Pars","alternateName":"صفا پارس","publisher":{"@id":"https://safapars.ir/#organization"},"inLanguage":"en"}]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -193,6 +193,26 @@ html[lang=fa] .mq-track span{font-family:'Vazirmatn',sans-serif}
 .sample-media::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.3),transparent 42%,rgba(0,0,0,.17))}
 .sample-media strong{position:relative;z-index:1;color:#fff;font-size:1.25rem;padding:6px 12px;border-radius:999px;background:rgba(20,17,14,.82)}
 .sample-caption{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;color:var(--mut)}
+.sample-card--photos{display:flex;flex-direction:column;cursor:default}
+.photo-card--library .sbody-action{width:100%;border:0;background:transparent;color:inherit;text-align:start;font:inherit;cursor:pointer}
+.photo-card--sample .sample-caption-action{width:100%;border:0;background:var(--card);text-align:start;font:inherit;cursor:pointer}
+.photo-caption-text{display:flex;flex-direction:column;gap:2px}
+.photo-caption-title{color:var(--fg);font-weight:600}
+.photo-caption-origin{font-size:.86rem;color:var(--mut)}
+.photo-detail{display:flex;align-items:center;gap:6px;color:var(--acc);font-weight:600;white-space:nowrap}
+.photo-carousel{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:#d8cbb4;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.photo-carousel::before,.photo-carousel::after{display:none}
+.photo-carousel.sample-media{padding:0}
+.photo-carousel img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:opacity .18s ease}
+.photo-nav{position:absolute;top:50%;z-index:4;display:grid;place-items:center;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;border:1px solid rgba(255,255,255,.9);border-radius:50%;background:rgba(255,255,255,.96);color:#211b15;transform:translateY(-50%);cursor:pointer}
+.photo-nav-prev{inset-inline-start:10px}
+.photo-nav-next{inset-inline-end:10px}
+.photo-nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:dir(rtl) .photo-nav svg{transform:scaleX(-1)}
+.photo-nav:focus-visible,.sample-caption-action:focus-visible,.sbody-action:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.photo-nav:hover{background:#fff}
+.photo-count{position:absolute;z-index:4;bottom:10px;inset-inline-start:50%;transform:translateX(-50%);min-width:52px;padding:5px 10px;border-radius:999px;background:rgba(20,17,14,.88);color:#fff;font-size:.8rem;line-height:1.2;text-align:center;pointer-events:none;white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.photo-carousel img{transition:none}}
 .empty{grid-column:1/-1;text-align:center;color:var(--mut);padding:40px 0}
 .scard{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;padding:0;width:100%;text-align:start}
 .scard.reveal{transition:opacity 1s ease,transform .4s ease,box-shadow .4s ease}
@@ -564,7 +584,7 @@ html:not(.js) .reveal{opacity:1;transform:none;transition:none}
   <section class="sec" id="contact">
     <h2 class="sec-title reveal" data-i="contactTitle">Request a sample or project quote</h2>
     <p class="sec-sub reveal" data-i="contactSub">Fill in the form and send it via WhatsApp or Telegram. This form stores nothing.</p>
-    <form class="form reveal" id="form" onsubmit="return false">
+    <form class="form reveal" id="form">
       <label><span data-i="lName">Name</span><input id="fName" required autocomplete="name"></label>
       <label><span data-i="lPhone">Phone</span><input id="fPhone" type="tel" dir="ltr" autocomplete="tel"></label>
       <label><span data-i="lStone">Stone</span><select id="fStone"></select></label>
@@ -1170,9 +1190,18 @@ function init() {
 
 /* library: category tabs and search, no long scroll */
 function card(type, id, tone, name, org, desc, count, img, extra = '') {
+  if (type === 's' && count > 1) {
+    const photos = photosOf(id);
+    return `<article class="scard reveal ${extra} photo-card--library">
+      ${photoCarousel(id, name, photos, 'library')}
+      <button class="sbody sbody-action" type="button" data-open="${type}:${id}" aria-label="${name} — ${t('viewDetails')}">
+        <span class="org">${org}</span><h3>${name}</h3><p>${desc}</p><span class="go">${t('viewDetails')} <span class="arr">${t('arrow')}</span></span>
+      </button>
+    </article>`;
+  }
   const media = img ? `<img src="${img}" alt="${name}" loading="lazy">` : `<span class="ph">${name}</span>`;
   const badge = count ? `<span class="badge">${num(count)} ${t('photos')}</span>` : '';
-  return `<button class="scard reveal ${extra}" data-open="${type}:${id}" aria-label="${name}">
+  return `<button class="scard reveal ${extra}" type="button" data-open="${type}:${id}" aria-label="${name}">
     <div class="sw" style="background:linear-gradient(135deg,${tone[0]},${tone[1]})">${media}${badge}</div>
     <div class="sbody"><span class="org">${org}</span><h3>${name}</h3><p>${desc}</p><span class="go">${t('viewDetails')} <span class="arr">${t('arrow')}</span></span></div>
   </button>`;
@@ -1207,18 +1236,83 @@ function renderProducts() {
   observeReveal();
 }
 
+function photoCarousel(id, name, photos, kind) {
+  const carouselId = `photo-carousel-${id}-${kind}`;
+  const prevStep = LANG === 'fa' ? 1 : -1;
+  const nextStep = LANG === 'fa' ? -1 : 1;
+  const photoAlt = LANG === 'fa'
+    ? `تراورتن ${name}، تصویر ${num(1)} از ${num(photos.length)}`
+    : `${name} travertine, photo ${num(1)} of ${num(photos.length)}`;
+  return `<div class="photo-carousel photo-carousel--${kind} ${kind === 'sample' ? 'sample-media' : 'sw'}" data-photo-carousel data-name="${name}" data-index="0" data-photos='${JSON.stringify(photos)}' role="group" aria-roledescription="${LANG === 'fa' ? 'گالری عکس' : 'carousel'}" aria-label="${LANG === 'fa' ? `عکس‌های ${name}` : `${name} photos`}">
+    <img class="photo-carousel-image" id="${carouselId}-image" src="${photos[0]}" alt="${photoAlt}" loading="lazy" decoding="async" draggable="false">
+    <button class="photo-nav photo-nav-prev" type="button" data-photo-step="${prevStep}" aria-label="${LANG === 'fa' ? 'عکس قبلی' : 'Previous photo'}" aria-controls="${carouselId}-image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></svg></button>
+    <button class="photo-nav photo-nav-next" type="button" data-photo-step="${nextStep}" aria-label="${LANG === 'fa' ? 'عکس بعدی' : 'Next photo'}" aria-controls="${carouselId}-image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 5 7 7-7 7"/></svg></button>
+    <span class="photo-count" data-photo-count aria-live="polite" aria-atomic="true">${num(1)} / ${num(photos.length)}</span>
+  </div>`;
+}
+
+function stepPhotoCarousel(carousel, step) {
+  if (!carousel) return;
+  const photos = JSON.parse(carousel.dataset.photos || '[]');
+  if (photos.length < 2) return;
+  const index = (Number(carousel.dataset.index || 0) + step + photos.length) % photos.length;
+  const name = carousel.dataset.name;
+  const image = carousel.querySelector('.photo-carousel-image');
+  const count = carousel.querySelector('[data-photo-count]');
+  carousel.dataset.index = String(index);
+  image.src = photos[index];
+  image.alt = LANG === 'fa'
+    ? `تراورتن ${name}، تصویر ${num(index + 1)} از ${num(photos.length)}`
+    : `${name} travertine, photo ${num(index + 1)} of ${num(photos.length)}`;
+  count.textContent = `${num(index + 1)} / ${num(photos.length)}`;
+}
+
+let photoSwipe = null;
+document.addEventListener('pointerdown', event => {
+  const carousel = event.target.closest('[data-photo-carousel]');
+  if (!carousel || !event.isPrimary || event.button !== 0 || event.target.closest('button')) return;
+  photoSwipe = { carousel, pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+});
+document.addEventListener('pointerup', event => {
+  if (!photoSwipe || event.pointerId !== photoSwipe.pointerId) return;
+  const swipe = photoSwipe;
+  photoSwipe = null;
+  if (!swipe.carousel.isConnected) return;
+  const dx = event.clientX - swipe.x;
+  const dy = event.clientY - swipe.y;
+  if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+  const nextStep = Number(swipe.carousel.querySelector('.photo-nav-next')?.dataset.photoStep);
+  const prevStep = Number(swipe.carousel.querySelector('.photo-nav-prev')?.dataset.photoStep);
+  stepPhotoCarousel(swipe.carousel, dx < 0 ? nextStep : prevStep);
+});
+document.addEventListener('pointercancel', event => {
+  if (photoSwipe?.pointerId === event.pointerId) photoSwipe = null;
+});
+
 function renderSamples() {
-  $('sampleGrid').innerHTML = FEATURED_TRAVERTINES.map(id => STONES.find(stone => stone.id === id)).filter(Boolean).map(stone => `
-    <button class="sample-card reveal" type="button" data-open="s:${stone.id}">
-      <span class="sample-media" style="--stone-a:${stone.tone[0]};--stone-b:${stone.tone[1]}"><strong>${L(stone.name)}</strong></span>
-      <span class="sample-caption"><span>${L(stone.origin)}</span><span class="arr" aria-hidden="true">${t('arrow')}</span></span>
-    </button>`).join('');
+  $('sampleGrid').innerHTML = FEATURED_TRAVERTINES.map(id => STONES.find(stone => stone.id === id)).filter(Boolean).map(stone => {
+    const name = L(stone.name);
+    const photos = photosOf(stone.id);
+    if (photos.length > 1) return `
+      <article class="sample-card sample-card--photos reveal">
+        ${photoCarousel(stone.id, name, photos, 'sample')}
+        <button class="sample-caption sample-caption-action" type="button" data-open="s:${stone.id}" aria-label="${name} — ${t('viewDetails')}">
+          <span class="photo-caption-text"><strong class="photo-caption-title">${name}</strong><span class="photo-caption-origin">${L(stone.origin)}</span></span>
+          <span class="photo-detail">${t('viewDetails')} <span class="arr" aria-hidden="true">${t('arrow')}</span></span>
+        </button>
+      </article>`;
+    return `
+      <button class="sample-card reveal" type="button" data-open="s:${stone.id}">
+        <span class="sample-media" style="--stone-a:${stone.tone[0]};--stone-b:${stone.tone[1]}"><strong>${name}</strong></span>
+        <span class="sample-caption"><span>${L(stone.origin)}</span><span class="arr" aria-hidden="true">${t('arrow')}</span></span>
+      </button>`;
+  }).join('');
   observeReveal();
 }
 
 /* detail dialog with gallery */
 let gal = [], gi = 0, gTone = [], gName = '';
-let sx = null;
+let galleryTouch = null;
 
 function openDetail(type, id) {
   const isStone = type === 's';
@@ -1323,12 +1417,15 @@ processReplay.addEventListener('click', () => {
 
 /* search and clicks */
 $('search').addEventListener('input', e => { query = e.target.value; renderLibrary(); });
+$('form').addEventListener('submit', event => event.preventDefault());
 
 function goContact() {
   $('contact').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
 }
 
 document.addEventListener('click', e => {
+  const photoStep = e.target.closest('[data-photo-step]');
+  if (photoStep) return stepPhotoCarousel(photoStep.closest('[data-photo-carousel]'), Number(photoStep.dataset.photoStep));
   const open = e.target.closest('[data-open]');
   if (open) {
     const [type, id] = open.dataset.open.split(':');
@@ -1367,13 +1464,24 @@ $('gView').addEventListener('click', e => {
   const img = e.target.closest('.gimg');
   if (img) img.classList.toggle('zoomed');
 });
-$('gStage').addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+$('gStage').addEventListener('touchstart', e => {
+  if (e.touches.length !== 1) { galleryTouch = null; return; }
+  const touch = e.touches[0];
+  galleryTouch = { id: touch.identifier, x: touch.clientX, y: touch.clientY };
+}, { passive: true });
 $('gStage').addEventListener('touchend', e => {
-  if (sx === null) return;
-  const dx = e.changedTouches[0].clientX - sx;
-  sx = null;
-  if (Math.abs(dx) > 50 && !$('gView').querySelector('.zoomed')) gStep(dx < 0 ? 1 : -1);
+  if (!galleryTouch) return;
+  const touch = Array.from(e.changedTouches).find(item => item.identifier === galleryTouch.id);
+  if (!touch) return;
+  const dx = touch.clientX - galleryTouch.x;
+  const dy = touch.clientY - galleryTouch.y;
+  galleryTouch = null;
+  if (Math.abs(dx) <= 50 || Math.abs(dx) <= Math.abs(dy) * 1.2 || $('gView').querySelector('.zoomed')) return;
+  if (e.cancelable) e.preventDefault();
+  const next = LANG === 'fa' ? -1 : 1;
+  gStep(dx < 0 ? next : -next);
 });
+$('gStage').addEventListener('touchcancel', () => { galleryTouch = null; }, { passive: true });
 document.addEventListener('keydown', e => {
   if (!$('dlg').classList.contains('open')) return;
   if (e.key === 'Escape') closeDlg();
@@ -1477,7 +1585,7 @@ function syncCatalogueAccessibility() {
     button.setAttribute('aria-pressed', String(button.classList.contains('on')));
     button.setAttribute('aria-controls', 'grid');
   });
-  document.querySelectorAll('#grid .scard, #prodGrid .scard, #sampleGrid .sample-card').forEach(button => {
+  document.querySelectorAll('#grid button.scard, #prodGrid button.scard, #sampleGrid button.sample-card').forEach(button => {
     button.type = 'button';
   });
   const count = $('grid').querySelectorAll('.scard').length;
