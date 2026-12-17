@@ -1,16 +1,71 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 
   <url>
     <loc>https://safapars.ir/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://safapars.ir/fa.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/"/>
   </url>
 
   <url>
     <loc>https://safapars.ir/fa.html</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://safapars.ir/fa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/"/>
+  </url>
+
+  <url>
+    <loc>https://safapars.ir/stone-types/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/stone-types/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/stone-types/"/>
+  </url>
+
+  <url>
+    <loc>https://safapars.ir/iranian-travertine/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/iranian-travertine/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/iranian-travertine/"/>
+  </url>
+
+  <url>
+    <loc>https://safapars.ir/marmarite/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/marmarite/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/marmarite/"/>
+  </url>
+
+  <url>
+    <loc>https://safapars.ir/crystalline-marble/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/crystalline-marble/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/crystalline-marble/"/>
+  </url>
+
+  <url>
+    <loc>https://safapars.ir/custom-stone-columns/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/custom-stone-columns/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/custom-stone-columns/"/>
+  </url>
+
+  <url>
+    <loc>https://safapars.ir/custom-stone-columns-guide/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/custom-stone-columns-guide/"/>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://safapars.ir/stone-columns-custom-selection/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/custom-stone-columns-guide/"/>
   </url>
 
   <url>
     <loc>https://safapars.ir/stone-columns-custom-selection/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <xhtml:link rel="alternate" hreflang="fa" href="https://safapars.ir/stone-columns-custom-selection/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://safapars.ir/custom-stone-columns-guide/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://safapars.ir/custom-stone-columns-guide/"/>
   </url>
 
 </urlset>

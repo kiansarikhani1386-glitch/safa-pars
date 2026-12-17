@@ -2,7 +2,13 @@
 # Keep this file at the repository root; Netlify reads it before serving any file.
 
 # One canonical URL per page: the extensionless, slash-normalised version.
-/index.html                                  /                                              301!
-/fa                                          /fa.html                                       301!
-/fa/                                         /fa.html                                       301!
+/index.html                                  /                                               301!
+/fa                                          /fa.html                                        301!
+/fa/                                         /fa.html                                        301!
 /stone-columns-custom-selection              /stone-columns-custom-selection/                301!
+/custom-stone-columns                        /custom-stone-columns/                          301!
+/custom-stone-columns-guide                  /custom-stone-columns-guide/                    301!
+/stone-types                                 /stone-types/                                   301!
+/iranian-travertine                          /iranian-travertine/                            301!
+/marmarite                                   /marmarite/                                     301!
+/crystalline-marble                          /crystalline-marble/                            301!
